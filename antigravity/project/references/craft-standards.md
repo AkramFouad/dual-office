@@ -1,8 +1,8 @@
 # Craft Standards
 
-> Part of **gemini-proof v1.0** by AKRAM-FOUAD
+> Part of **gemini-proof v2.0** by AKRAM-FOUAD
 
-Working is the baseline; deliverables should also look deliberate and production-ready. In an existing project, match its established conventions and design system first. Use these standards for new projects or where no system exists.
+Working is the baseline; deliverables should also look deliberate and production-ready. In an existing project, match its established conventions and design system first (if a Design Contract or `ADR` exists, enforce it strictly). Use these standards for new projects or where no design system exists.
 
 ## Code Craft
 
@@ -21,16 +21,19 @@ Working is the baseline; deliverables should also look deliberate and production
 - **Single-command ergonomics:** One command to run, one to test, both verified from a clean start.
 - **Real sample data:** First run displays meaningful domain content, never an empty shell or lorem ipsum.
 
-## Interface & Visual Design
+## Interface & Visual Design (Design-First Calm Standard)
 
-- **Design tokens first** (CSS variables / theme tokens before building screens):
-  - **Color:** One neutral scale (background, surface, border, text, muted text), one accent, plus semantic states (success, warning, danger), 5-8 total colors. Body text contrast >= 4.5:1.
-  - **Typography:** One heading font and one body font on a fixed scale (e.g., 12 / 14 / 16 / 20 / 28 / 40 px), body line-height ~1.5. For Arabic, use a dedicated Arabic typeface (e.g., IBM Plex Sans Arabic, Cairo, Tajawal) and set `dir="rtl"`.
-  - **Spacing & elevation:** 4/8 px spacing grid, one border-radius family, at most 2 shadow levels.
-- **Instant visual hierarchy:** One visually dominant primary action per screen. Group related controls, align to a grid, use generous whitespace, and cap readable line length.
-- **Complete states:** Design empty (with helpful next step), loading, error (placed next to its cause), and success states.
-- **Interactive polish:** Style hover, focus, active, and disabled states. Keep keyboard focus visible. Touch targets >= 44 px.
+- **Design Contract & Tokens First** (CSS variables / theme tokens locked before building screens):
+  - **Calm Color Restraint (`60-30-10` or Monochrome Neutral):** Quiet neutral surfaces (e.g., Warm Stone or Zinc light palette with `1px` hairline borders, zero heavy shadows, zero dark-sidebar clutter unless explicitly requested), **one** decisive primary action/brand color (e.g., matte `#18181B` or single accent `#1E40AF`), plus restrained semantic status indicators (`6px` status dots next to plain text — no rainbow badge or colored header clutter). Body text contrast >= 4.5:1.
+  - **Typography & `tabular-nums`:** Prefer clean `400` (`Regular`) and `500` (`Medium`) weights; reserve `600/700` strictly for primary numbers/titles. Enforce `tabular-nums` for KPIs, quantities, percentages, and dates. For Arabic, bundle a real Arabic typeface (`IBM Plex Sans Arabic`, `Cairo`, `Tajawal`) and set `dir="rtl"`.
+  - **Arabic / RTL Ligature Protection:** NEVER apply `font-mono` or positive `letter-spacing` (`tracking-wide`) to Arabic text (it breaks cursive letter connections). Isolate Latin/numeric codes inside `<span dir="ltr" class="inline-block font-mono tabular-nums">` rather than setting `dir="ltr"` directly on table cells (`<td>`).
+  - **On-Prem / Offline Zero-CDN Standard:** Bundle fonts (`@fontsource/*`) and SVG icons locally whenever targeting enterprise, On-Prem, air-gapped, or offline-resilient apps — zero external `<link>`/`<script>` CDNs.
+- **Layout Simplicity & Rule of One Primary CTA:**
+  - Never stack create/edit forms directly above data tables. Show clean, searchable DataTables (`44px–48px` row height) + **one** clear primary button opening a Slide-Over Drawer or Modal.
+  - Consolidate summary KPIs cleanly inside a bordered strip with `1px` vertical dividers rather than scattered heavy cards.
+- **Complete states:** Design empty (with helpful next step), loading, error (placed next to its cause), and success states. Keep session, active tab/route, and pagination state synced in URL/storage across `F5` reloads.
+- **Interactive polish:** Style hover, focus, active, and disabled states. Keep keyboard focus visible. Touch targets >= 44 px (`>= 52px` on tablet/industrial shopfloor action buttons).
 - **Purposeful motion:** 150-250 ms `ease-out` for feedback and transitions; honor `prefers-reduced-motion`.
-- **Responsive check:** Inspect at 375 px, 768 px, and 1280 px with zero horizontal overflow or overlapping elements.
+- **Responsive check:** Inspect live at `375 px`, `768 px`, and `1280 px` with zero horizontal overflow, zero overlapping elements, and clean console/network logs.
 - **Avoid raw defaults:** No unstyled browser controls, default blue links, filler copy, or emojis used as UI icons (use one consistent inline SVG icon set).
-- **Finish test:** Review desktop and mobile screenshots and verify it looks like a shipped product before reporting done.
+- **Finish test:** Review actual desktop, tablet, and mobile screenshots in both LTR and RTL (if applicable) before reporting done.

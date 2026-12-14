@@ -1,0 +1,15 @@
+{
+  "name": "dual-office-governance",
+  "displayName": "Dual-Office Engineering OS",
+  "version": "2.4.0",
+  "description": "Official Antigravity Dual-Office Governance plugin bundled with gemini-proof v2.0 (Enterprise Edition): combines gemini-proof execution discipline with independent Read-Only Advisory/QA audits, baseline adoption for existing apps, live browser UX audits, deterministic gates, design contracts, anti-429 tier orchestration, and mandatory two-way Next-Step Routing Cards.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Bootstrap a new Dual-Office project or adopt Dual-Office onto my existing live repository",
+    "Run a forensic read-only Phase Gate or Feature Gate audit and write reviews/gate.md",
+    "Run a live browser end-to-end Product & UX readiness audit across all roles and viewports"
+  ],
+  "author": {
+    "name": "AKRAM-FOUAD"
+  }
+}
