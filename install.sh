@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# gemini-proof v2.0 (Enterprise Edition) - Global Installer for Antigravity & Gemini CLI (macOS / Linux)
+# gemini-proof v2.1 (Enterprise Edition) - Global Installer for Antigravity & Gemini CLI (macOS / Linux)
 # Authored & Maintained by AKRAM-FOUAD
 
 set -euo pipefail
@@ -47,7 +47,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 
 echo ""
 echo "=============================================================="
-echo "   gemini-proof v2.0 (Enterprise Edition) | By AKRAM-FOUAD"
+echo "   gemini-proof v2.1 (Enterprise Edition) | By AKRAM-FOUAD"
 echo "   Evidence-First Execution + Dual-Office Governance Plugin"
 echo "=============================================================="
 echo ""
@@ -79,7 +79,7 @@ if [ "$PLUGIN_ONLY" = false ]; then
       -e "s|~/.gemini/GEMINI.md|$TARGET_GEMINI|g" \
       "$SOURCE_DIR/GEMINI.md" > "$TARGET_GEMINI"
 
-  for f in "$TARGET_REFS"/*.md; do
+  find "$TARGET_REFS" -type f -name '*.md' | while IFS= read -r f; do
     sed -i.bak "s|~/.gemini/gemini-proof-references/|$ABS_REF_PREFIX|g" "$f" && rm -f "$f.bak"
   done
 
@@ -89,9 +89,9 @@ if [ "$PLUGIN_ONLY" = false ]; then
     "$TARGET_REFS/playbooks-analysis.md"
     "$TARGET_REFS/craft-standards.md"
     "$TARGET_REFS/toolbox-and-github.md"
-    "$TARGET_REFS/blender-3d.md"
     "$TARGET_REFS/failure-catalog.md"
     "$TARGET_REFS/dual-office-guide.md"
+    "$TARGET_REFS/packs/blender-3d.md"
   )
 
   for f in "${REQUIRED_CORE[@]}"; do
@@ -101,9 +101,9 @@ if [ "$PLUGIN_ONLY" = false ]; then
     fi
   done
 
-  echo "[OK] Installed gemini-proof v2.0 Core (8 files verified)"
+  echo "[OK] Installed gemini-proof v2.1 Core (8 files verified)"
   echo "     Core:       $TARGET_GEMINI"
-  echo "     References: $TARGET_REFS"
+  echo "     References: $TARGET_REFS (6 core + packs/)"
 fi
 
 if [ "$CORE_ONLY" = false ]; then

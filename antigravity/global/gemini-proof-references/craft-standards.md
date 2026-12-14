@@ -1,8 +1,8 @@
 # Craft Standards
 
-> Part of **gemini-proof v2.0** by AKRAM-FOUAD
+> Part of **gemini-proof v2.1** by AKRAM-FOUAD
 
-Working is the baseline; deliverables should also look deliberate and production-ready. In an existing project, match its established conventions and design system first (if a Design Contract or `ADR` exists, enforce it strictly). Use these standards for new projects or where no design system exists.
+Working is the baseline; deliverables should also look deliberate and production-ready. **Priority 0:** if an existing repository has an established Design System, Design Contract (`ADR`), or brand guidelines, follow it strictly rather than overriding it. Otherwise choose Preset A or Preset B below before writing UI.
 
 ## Code Craft
 
@@ -21,19 +21,21 @@ Working is the baseline; deliverables should also look deliberate and production
 - **Single-command ergonomics:** One command to run, one to test, both verified from a clean start.
 - **Real sample data:** First run displays meaningful domain content, never an empty shell or lorem ipsum.
 
-## Interface & Visual Design (Design-First Calm Standard)
+## Interface & Visual Design (Design-First Standard)
 
-- **Design Contract & Tokens First** (CSS variables / theme tokens locked before building screens):
-  - **Calm Color Restraint (`60-30-10` or Monochrome Neutral):** Quiet neutral surfaces (e.g., Warm Stone or Zinc light palette with `1px` hairline borders, zero heavy shadows, zero dark-sidebar clutter unless explicitly requested), **one** decisive primary action/brand color (e.g., matte `#18181B` or single accent `#1E40AF`), plus restrained semantic status indicators (`6px` status dots next to plain text — no rainbow badge or colored header clutter). Body text contrast >= 4.5:1.
-  - **Typography & `tabular-nums`:** Prefer clean `400` (`Regular`) and `500` (`Medium`) weights; reserve `600/700` strictly for primary numbers/titles. Enforce `tabular-nums` for KPIs, quantities, percentages, and dates. For Arabic, bundle a real Arabic typeface (`IBM Plex Sans Arabic`, `Cairo`, `Tajawal`) and set `dir="rtl"`.
-  - **Arabic / RTL Ligature Protection:** NEVER apply `font-mono` or positive `letter-spacing` (`tracking-wide`) to Arabic text (it breaks cursive letter connections). Isolate Latin/numeric codes inside `<span dir="ltr" class="inline-block font-mono tabular-nums">` rather than setting `dir="ltr"` directly on table cells (`<td>`).
-  - **On-Prem / Offline Zero-CDN Standard:** Bundle fonts (`@fontsource/*`) and SVG icons locally whenever targeting enterprise, On-Prem, air-gapped, or offline-resilient apps — zero external `<link>`/`<script>` CDNs.
-- **Layout Simplicity & Rule of One Primary CTA:**
-  - Never stack create/edit forms directly above data tables. Show clean, searchable DataTables (`44px–48px` row height) + **one** clear primary button opening a Slide-Over Drawer or Modal.
-  - Consolidate summary KPIs cleanly inside a bordered strip with `1px` vertical dividers rather than scattered heavy cards.
-- **Complete states:** Design empty (with helpful next step), loading, error (placed next to its cause), and success states. Keep session, active tab/route, and pagination state synced in URL/storage across `F5` reloads.
-- **Interactive polish:** Style hover, focus, active, and disabled states. Keep keyboard focus visible. Touch targets >= 44 px (`>= 52px` on tablet/industrial shopfloor action buttons).
-- **Purposeful motion:** 150-250 ms `ease-out` for feedback and transitions; honor `prefers-reduced-motion`.
-- **Responsive check:** Inspect live at `375 px`, `768 px`, and `1280 px` with zero horizontal overflow, zero overlapping elements, and clean console/network logs.
-- **Avoid raw defaults:** No unstyled browser controls, default blue links, filler copy, or emojis used as UI icons (use one consistent inline SVG icon set).
-- **Finish test:** Review actual desktop, tablet, and mobile screenshots in both LTR and RTL (if applicable) before reporting done.
+Lock CSS design tokens before building screens, then pick the matching aesthetic preset:
+
+### Preset A — Calm Precision (Default for B2B, SaaS, Industrial, Dashboards, Arabic/RTL)
+- **Color Restraint (`60-30-10` or Monochrome Neutral):** Quiet neutral surfaces (`1px` hairline borders, zero heavy shadows, zero dark-sidebar clutter unless explicitly requested), **one** decisive primary action/brand color, plus restrained semantic status indicators (`6px` status dots next to plain text — no rainbow header/badge clutter).
+- **Layout Simplicity & Rule of One Primary CTA:** Never stack create/edit forms directly above data tables. Show clean, searchable DataTables (`44px–48px` row height) + **one** clear primary button opening a Slide-Over Drawer or Modal. Consolidate summary KPIs cleanly inside a bordered strip with `1px` vertical dividers.
+- **On-Prem / Offline Zero-CDN Standard:** Bundle fonts (`@fontsource/*`) and SVG icons locally whenever targeting enterprise, On-Prem, air-gapped, or offline-resilient apps — zero external `<link>`/`<script>` CDNs.
+
+### Preset B — Expressive / Consumer / Editorial (Marketing Sites, Consumer Apps, Portfolios)
+- **Focused Visual Hierarchy:** Distinct hero focal point, expressive display typography paired with a crisp body font, deliberate accent gradients or photography, and purposeful motion — never sacrificing contrast, readability, or mobile layout stability.
+
+### Shared Non-Negotiable UI Rules (Both Presets)
+- **Accessibility & Contrast:** Body text contrast >= 4.5:1. Style hover, focus, active, and disabled states cleanly; keep keyboard focus visible. Touch targets >= 44 px (`>= 52px` on tablet/industrial shopfloor action buttons).
+- **Typography, `tabular-nums` & Arabic/RTL Ligature Safety:** Prefer `400`/`500` weights for body copy; enforce `tabular-nums` for KPIs, numbers, percentages, and dates. For Arabic, bundle a real Arabic typeface (`IBM Plex Sans Arabic`, `Cairo`, `Tajawal`), set `dir="rtl"`, **NEVER** apply `font-mono` or positive `letter-spacing` (`tracking-wide`) to Arabic text (breaks cursive ligatures), and isolate Latin/numeric codes inside `<span dir="ltr" class="inline-block font-mono tabular-nums">` rather than setting `dir="ltr"` on table cells (`<td>`).
+- **Complete States & Reload Persistence:** Design empty (with helpful next step), loading, error (next to its cause), and success states. Keep session, active tab/route, and pagination synced across `F5` reloads.
+- **Purposeful Motion & Zero Raw Defaults:** `150-250 ms ease-out` transitions honoring `prefers-reduced-motion`; zero unstyled controls, filler copy, or emojis used as UI icons.
+- **Multi-Viewport Live Check:** Inspect live at `375 px`, `768 px`, and `1280 px` (`RTL` & `LTR`) with zero horizontal overflow and zero console/network errors before reporting done.

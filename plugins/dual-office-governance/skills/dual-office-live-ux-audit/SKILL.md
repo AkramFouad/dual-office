@@ -14,7 +14,7 @@ Technical phase gates verify backend invariants, but real users judge the produc
 ## Execution Rules
 1. **Run WITHOUT `/teamwork`:** Use a single clean Advisory conversation so the `browser` subagent retains tabs/screenshots cleanly and avoids `HTTP 429` quota exhaustion.
 2. **Pass `Model: "flash"`** when invoking the `browser` subagent (unless user explicitly requests another model).
-3. **Never probe URLs with `curl`/shell scripts first:** Let the `browser` subagent navigate and test the live UI directly.
+3. **Never probe URLs with `curl`/shell scripts first:** Let the `browser` subagent navigate and test the live UI directly. (If running outside Antigravity without the built-in `browser` subagent, fall back to the standalone Playwright runner `gemini-proof/templates/audit/ux-smoke.mjs` across `1280px` / `768px` / `375px`.)
 4. **Combine Browser Evidence + Code Citations:** Pair screenshots and console/network observations with exact `file:line` root causes in `apps/web` / `apps/api`.
 
 ## Step 1: Multi-Role, Multi-Viewport Live Walkthrough

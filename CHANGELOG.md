@@ -2,25 +2,24 @@
 
 All notable changes to **`gemini-proof`** are documented in this file.
 
-## [2.0.0] — Integrated Enterprise Edition
+## [2.1.0] — Hard Guardrails, CLI Parity & Modular Packs
 
 ### Added
-- **`Dual-Office` Execution Mode (`core/references/dual-office-guide.md`):** Unified 4-mode execution ladder (`Lite` -> `Standard` -> `Deep` -> `Dual-Office`) separating Executive implementation from Strict Read-Only Advisory/QA audits.
-- **Bundled Native Antigravity Plugin (`plugins/dual-office-governance` v2.4.0):**
-  - `dual-office-bootstrap` (greenfield Dual-Office scaffolding)
-  - `dual-office-adopt-existing` (safe Brownfield onboarding with Baseline Audit, compatibility `ADR-001`, and non-invasive Ratchet Gate)
-  - `dual-office-phase-gate` (3-lens forensic gate audit + optional read-only Codex second opinion)
-  - `dual-office-live-ux-audit` (multi-role live browser readiness audit at `1280px` / `768px` / `375px` and `RTL/LTR`)
-  - `dual-office-design-contract` (Design-First token lock, `One Primary CTA + Drawers`, Arabic ligature safety, Zero-CDN)
-  - `dual-office-model-orchestration` (anti-`429` rules, Golden Conversation Lifecycle, dynamic model discovery / capability-tier fallback with zero hardcoded model names, and Two-Way Next-Step Routing Cards)
-  - Conditional workspace rule (`rules/AGENTS.md`) enforcing read-only boundaries and Mandatory Next-Step Routing Cards.
-- **Single-Source-of-Truth Sync & Verification (`scripts/`):** Added `sync-dist.ps1` / `sync-dist.sh` and `verify.ps1` / `verify.sh` covering zero-hallucination checks, cross-distribution parity, manifest checks, and temporary end-to-end installer runs.
+- **Cross-OS GitHub Actions CI (`.github/workflows/verify.yml`) & `.gitattributes`:** Automated `windows-latest` (`verify.ps1`) and `ubuntu-latest` (`verify.sh`) verification on every push and PR, plus clean LF/CRLF normalization.
+- **Ready-to-Drop Hard Guardrail Templates (`templates/`):**
+  - `templates/hooks/hooks.json` + `templates/hooks/guard-command.mjs`: Cross-platform `PreToolUse` command blocker for destructive DB/Git/filesystem commands and `GEMINI_PROOF_READONLY_DIR` protection.
+  - `templates/gates/`: Deterministic fail-fast gate runners for Node/pnpm (`gate-node.mjs`), Python (`gate-python.py`), Bash (`gate-generic.sh`), and PowerShell (`gate-generic.ps1`).
+  - `templates/audit/ux-smoke.mjs`: Standalone headless Playwright multi-viewport (`1280px` / `768px` / `375px`) UX & console/HTTP/overflow auditor for `Gemini CLI` and CI.
+- **30-Second Mode Triage Matrix & `Dual-Office Lite` (`core/references/dual-office-guide.md`):** Prevents over-engineering on small tasks and offers a lightweight single-pass Read-Only gate for medium apps.
+- **Optional Domain Packs (`packs/`):** Separated `blender-3d.md` into `packs/blender-3d.md` so the 6 core references remain 100% general software engineering.
 
 ### Changed
-- **Upgraded `playbooks-engineering.md` (v2.0):** Added Fail-Closed RBAC, Privilege Dominance, Tenant/Branch Scope isolation, Zero-Float Precision, Forward-Only/Ratchet DB migrations, multi-role live UI verification, unified deterministic `gate` discipline, and anti-`429` orchestration.
-- **Upgraded `craft-standards.md` (v2.0):** Added Design-First monochrome/60-30-10 restraint, Rule of One Primary CTA + Slide-Over Drawers, Arabic/RTL `font-mono` ligature isolation, `>= 52px` shopfloor touch targets, and On-Prem Zero-CDN asset bundling.
-- **Expanded `failure-catalog.md` (14 -> 20 Failure Modes):** Added Self-grading blind spot, Model roster hallucination, Trajectory saturation (`429` loop), Handoff ambiguity, Synchronous cleanup throw, and Brownfield migration rewrite.
-- **Upgraded `install.ps1` & `install.sh` (v2.0):** Installs both Core (`8 files`) and Plugin (`10 files`) in one run with `-CoreOnly` / `-PluginOnly` switches and off-tree `.gemini-proof-backups/` plugin backups so Antigravity never loads backup directories as phantom plugins.
+- **Upgraded `craft-standards.md` (v2.1):** Enforces existing project Design Systems first (`Priority 0`) and separates **Preset A (`Calm Precision`)** from **Preset B (`Expressive / Consumer / Editorial`)**.
+- **Upgraded `dual-office-governance` Plugin to `v2.5.0`:** Integrated `templates/` references across `bootstrap`, `adopt-existing`, and `live-ux-audit` skills (including Playwright CLI fallback).
+- **Upgraded Installers, Sync & Verification Scripts:** Recursively syncs/installs `packs/*.md`, verifies `node --check`, tests live `guard-command.mjs` stdin/stdout allow/deny rules, checks `gate-python.py` compilation when Python is installed, and runs all installer dry-runs.
+
+## [2.0.0] — Integrated Enterprise Edition
+- Unified 4-mode execution ladder (`Lite` -> `Standard` -> `Deep` -> `Dual-Office`), bundled `dual-office-governance` plugin (`v2.4.0`), Single-Source-of-Truth references + sync scripts, 20-mode Failure Catalog, dynamic capability-tier model routing, and Two-Way Next-Step Routing Cards.
 
 ## [1.0.0] — Initial Release
 - Lean core (`GEMINI.md`, `AGENTS.md`, `SKILL.md`), 6 modular reference playbooks, 6-stage loop, `.proof/` Evidence Ledger, 14 failure modes, and 1-command core installers.

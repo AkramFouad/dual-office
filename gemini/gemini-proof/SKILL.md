@@ -2,11 +2,11 @@
 name: gemini-proof
 description: Evidence-first execution and verification system for Gemini models, crafted by AKRAM-FOUAD. Use for software engineering, debugging, UI/API/database implementation, automation scripts, code-backed data analysis, security/performance audits, technical research, and executable technical plans (or when invoked as "gemini-proof" or "proof"). Enforces a verified 6-stage loop (Understand, Explore, Decide, Split, Test, Fix) with modular playbooks and an Evidence Ledger so nothing is marked done without observed proof. Do NOT trigger for casual Q&A, voice-matched emails/messages (use match-my-writing-style), meeting prep (use prep-for-meetings), content remixing (use generate-fresh-ideas), or open-ended decision panels (use get-more-perspectives).
 author: AKRAM-FOUAD
-version: "2.0"
+version: "2.1"
 ---
 # gemini-proof
 
-> Authored & Maintained by **AKRAM-FOUAD** | v2.0 (Enterprise Edition) | Built for Gemini Models
+> Authored & Maintained by **AKRAM-FOUAD** | v2.1 (Enterprise Edition) | Built for Gemini Models
 
 Execute tasks with verifiable evidence. A task is done only when its success criteria pass with observed proof, never when output is merely drafted. Scale ceremony to task risk, but never skip verification.
 
@@ -19,7 +19,7 @@ Select one mode in Stage 1. When unsure, step one mode up.
 - **Lite** (small reversible edit or quick technical check): Verify assumptions and output inline. No working files, no formal handoff block, no preamble bloat.
 - **Standard** (multi-step task in one domain): Run all 6 stages. Maintain a visible checklist (or `.proof/PLAN.md` once over 5 steps). Load only the relevant reference file(s) below.
 - **Deep** (multi-file, production, real data, public release, or cross-session work): Run all 6 stages, maintain `.proof/` working files, commit checkpoints, and pass all Gates.
-- **Dual-Office** (large greenfield systems or existing/live `brownfield` apps requiring separated **Executive** build + **Strict Read-Only Advisory/QA** governance): Follow `Deep` inside `<project>/` while isolating reviews, live UX audits, and ADRs in `<project>-advisory-office/` with Two-Way Next-Step Routing Cards. Read `references/dual-office-guide.md`.
+- **Dual-Office** (medium apps needing a `Dual-Office Lite` single-pass Read-Only gate, OR large greenfield/existing `brownfield` systems requiring separated **Executive** build + **Strict Read-Only Advisory/QA** governance): Follow `Deep` inside `<project>/` while isolating reviews, live UX audits, and ADRs in `<project>-advisory-office/` with Two-Way Next-Step Routing Cards. Read `references/dual-office-guide.md`.
 
 **Load reference files only when relevant** (via `get_skill_resources`) rather than guessing:
 
@@ -28,10 +28,10 @@ Select one mode in Stage 1. When unsure, step one mode up.
 | Feature, bug, refactor, review, UI, API, automation, performance, security, deploy, DB | `references/playbooks-engineering.md` |
 | Data analysis, technical research, technical docs, executable planning | `references/playbooks-analysis.md` |
 | Code quality, new project layout, UI/visual design system & RTL Arabic standards | `references/craft-standards.md` |
-| Tool selection, environment checks, and the "GitHub First" protocol | `references/toolbox-and-github.md` |
-| 3D games, Blender (`bpy`) headless pipelines, glTF/GLB validation, BlenderMCP | `references/blender-3d.md` |
+| Tool selection, environment checks, unified `gate` & GitHub-First protocol | `references/toolbox-and-github.md` |
 | Debugging stalls, repeating failures, or output quality checks | `references/failure-catalog.md` |
-| Dual-Office separation (greenfield/brownfield), forensic gates, live UX audit, anti-429 | `references/dual-office-guide.md` |
+| Dual-Office separation (`Dual-Office Lite` & Full), forensic gates, live UX, anti-429 | `references/dual-office-guide.md` |
+| *Optional Pack:* 3D games, Blender (`bpy`), glTF/GLB validation, BlenderMCP | `references/packs/blender-3d.md` |
 
 ## 2. The 6-Stage Execution Loop
 

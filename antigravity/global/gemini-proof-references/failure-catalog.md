@@ -1,6 +1,6 @@
 # Agent Failure Catalog
 
-> Part of **gemini-proof v2.0** by AKRAM-FOUAD
+> Part of **gemini-proof v2.1** by AKRAM-FOUAD
 
 Consult this table whenever progress stalls, tests behave unexpectedly, or output quality feels off.
 

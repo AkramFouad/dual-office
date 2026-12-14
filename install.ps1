@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    gemini-proof v2.0 (Enterprise Edition) - Global Installer for Antigravity & Gemini CLI (Windows)
+    gemini-proof v2.1 (Enterprise Edition) - Global Installer for Antigravity & Gemini CLI (Windows)
     Authored & Maintained by AKRAM-FOUAD
 #>
 param(
@@ -18,7 +18,7 @@ if ($CoreOnly -and $PluginOnly) {
 
 Write-Host ""
 Write-Host "==============================================================" -ForegroundColor Cyan
-Write-Host "   gemini-proof v2.0 (Enterprise Edition) | By AKRAM-FOUAD" -ForegroundColor White
+Write-Host "   gemini-proof v2.1 (Enterprise Edition) | By AKRAM-FOUAD" -ForegroundColor White
 Write-Host "   Evidence-First Execution + Dual-Office Governance Plugin" -ForegroundColor DarkCyan
 Write-Host "==============================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -49,13 +49,13 @@ if ($InstallCore) {
         Write-Host "[BACKUP] Saved previous GEMINI.md -> $BackupPath" -ForegroundColor Yellow
     }
 
-    # 2. Copy reference directory (7 files)
+    # 2. Copy reference directory (6 core refs + optional packs/)
     if (Test-Path $TargetRefs) {
         Remove-Item -Path $TargetRefs -Recurse -Force
     }
     Copy-Item -Path $SourceRefs -Destination $TargetRefs -Recurse -Force
 
-    # 3. Copy GEMINI.md and resolve exact absolute Windows paths for this machine
+    # 3. Copy GEMINI.md and resolve exact absolute Windows paths recursively
     $AbsRefPrefix = "$TargetRefs\"
     $AbsGeminiPath = $TargetGemini
 
@@ -64,7 +64,7 @@ if ($InstallCore) {
     $GeminiContent = $GeminiContent.Replace("~/.gemini/GEMINI.md", $AbsGeminiPath)
     [System.IO.File]::WriteAllText($TargetGemini, $GeminiContent, (New-Object System.Text.UTF8Encoding($false)))
 
-    Get-ChildItem -Path $TargetRefs -Filter "*.md" | ForEach-Object {
+    Get-ChildItem -Path $TargetRefs -Recurse -Filter "*.md" | ForEach-Object {
         $RefContent = Get-Content -Path $_.FullName -Raw -Encoding UTF8
         if ($RefContent.Contains("~/.gemini/gemini-proof-references/")) {
             $RefContent = $RefContent.Replace("~/.gemini/gemini-proof-references/", $AbsRefPrefix)
@@ -72,16 +72,16 @@ if ($InstallCore) {
         }
     }
 
-    # 4. Verify all 8 installed core files
+    # 4. Verify all 8 installed core + pack files
     $ExpectedCoreFiles = @(
         $TargetGemini,
         (Join-Path $TargetRefs "playbooks-engineering.md"),
         (Join-Path $TargetRefs "playbooks-analysis.md"),
         (Join-Path $TargetRefs "craft-standards.md"),
         (Join-Path $TargetRefs "toolbox-and-github.md"),
-        (Join-Path $TargetRefs "blender-3d.md"),
         (Join-Path $TargetRefs "failure-catalog.md"),
-        (Join-Path $TargetRefs "dual-office-guide.md")
+        (Join-Path $TargetRefs "dual-office-guide.md"),
+        (Join-Path $TargetRefs "packs\blender-3d.md")
     )
 
     $MissingCore = @()
@@ -96,9 +96,9 @@ if ($InstallCore) {
         exit 1
     }
 
-    Write-Host "[OK] Installed gemini-proof v2.0 Core (8 files verified)" -ForegroundColor Green
+    Write-Host "[OK] Installed gemini-proof v2.1 Core (8 files verified)" -ForegroundColor Green
     Write-Host "     Core:       $TargetGemini"
-    Write-Host "     References: $TargetRefs"
+    Write-Host "     References: $TargetRefs (6 core + packs/)"
 }
 
 if ($InstallPlugin) {

@@ -1,6 +1,6 @@
 # Toolbox & GitHub-First Protocol
 
-> Part of **gemini-proof v2.0** by AKRAM-FOUAD
+> Part of **gemini-proof v2.1** by AKRAM-FOUAD
 
 Choose tools to eliminate guessing and produce observable proof. Always check availability before relying on a tool (`git --version`, `gh --version`, `node -v`, `python3 --version`, `blender --version`). Ask before installing system-wide tools outside the project folder, stating what will be installed and from where.
 
@@ -14,13 +14,13 @@ Choose tools to eliminate guessing and produce observable proof. Always check av
 
 ### Web, API & UI Verification
 
-- **Playwright / Live Browser Audits:** Real multi-role browser automation, screenshots (`375px` / `768px` / `1280px`), console/network/CSP inspection.
+- **Playwright / Live Browser Audits:** Real multi-role browser automation, screenshots (`375px` / `768px` / `1280px`), console/network/CSP inspection (see `templates/audit/ux-smoke.mjs` for standalone CLI/CI usage).
 - **Lighthouse (`npx lighthouse <url>`):** Quantified performance, accessibility, SEO, and best practices.
 - **`curl` & `jq`:** Live endpoint testing and JSON payload inspection.
 
 ### Code Quality & Isolation
 
-- **Unified Deterministic Gate (`gate`):** Combine `typecheck` -> `lint` -> `security/route checks` -> `migration drift check` -> `unit + unmocked integration tests` -> `build/asset verification` into one non-negotiable command before committing or handing off.
+- **Unified Deterministic Gate (`gate`):** Combine `typecheck` -> `lint` -> `security/route checks` -> `migration drift check` -> `unit + unmocked integration tests` -> `build/asset verification` into one non-negotiable command before committing or handing off (starter runners in `templates/gates/` + `PreToolUse` hook in `templates/hooks/`).
 - **ESLint, Prettier, TypeScript (`tsc --noEmit`), Ruff:** Immediate lint, format, and type safety.
 - **pytest, Vitest, Jest:** Reproducible unit and regression tests.
 - **Docker:** Clean, isolated, repeatable execution environments with real DB/cache/object-store services.

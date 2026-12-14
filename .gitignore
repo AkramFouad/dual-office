@@ -1,6 +1,8 @@
 # Local gemini-proof session artifacts
 .proof/
 
-# OS files
+# OS and build artifacts
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc

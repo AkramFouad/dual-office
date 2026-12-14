@@ -52,10 +52,10 @@ Create lean, deterministic guardrails inside `<project>/`:
    - Phase closure condition: unified `gate` passes against real backing services + clean Git commit + `docs/handoffs/phase-N-handoff.md` + **Mandatory Next-Step Routing Card** giving the user a ready-to-copy Advisory Gate prompt and specifying whether to open a new Advisory conversation (`/teamwork [skip-interview]` vs standard live browser) or return to the same Advisory conversation for `HOLD` fixes.
 
 2. **Deterministic Unified Gate (`package.json` / `scripts/gate`):**
-   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit.
+   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit (starter templates available in `gemini-proof/templates/gates/`).
 
 3. **`PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**
-   - Register a Node/cross-platform `PreToolUse` command hook on shell commands (`run_command`) returning JSON `{ decision }`:
+   - Register a Node/cross-platform `PreToolUse` command hook on shell commands (`run_command`, starter templates in `gemini-proof/templates/hooks/`) returning JSON `{ decision }`:
      - **`deny`:** Destructive/bypass commands (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`, schema push shortcuts like `drizzle-kit push`, `prisma db push --force-reset`, `git push --force`, `git reset --hard`, reading/printing secrets).
      - **`ask` (`force_ask`):** High-impact external commands (`git push`, destructive container volume wipe `docker compose down -v`, external CLI delegation).
      - **`allow`:** Safe dev/test commands (`pnpm gate`, `git status`, `git diff`, migrations check, unit/integration tests).
