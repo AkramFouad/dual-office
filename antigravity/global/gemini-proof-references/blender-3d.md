@@ -1,6 +1,6 @@
 # 3D Games & Blender Pipeline
 
-> Part of **gemini-proof v1.0** by AKRAM-FOUAD
+> Part of **gemini-proof v2.0** by AKRAM-FOUAD
 
 Use Blender as the default 3D modeling and asset-processing tool for 3D games and assets. Do not hand-write mesh geometry arrays or ship placeholder cubes when real assets can be sourced or scripted.
 
