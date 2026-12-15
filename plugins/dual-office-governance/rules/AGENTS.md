@@ -1,6 +1,6 @@
 # Dual-Office Engineering OS — Conditional Governance Rule
 
-Part of **`gemini-proof v2.0` (Enterprise Edition)** (`Executive Office` runs the 6-stage verification loop + `.proof/EVIDENCE.md`; `Advisory Office` verifies all claims directly under `STRICT READ-ONLY`). Applies whenever the active workspace uses the Dual-Office architecture (contains `CHARTER.md` + `DECISIONS_LOG.md`, or `AGENTS.md` defines an Executive/Advisory Office, or the user asks for Dual-Office / المكتب الاستشاري / المكتب التنفيذي workflows):
+Part of **`gemini-proof v2.1` (Enterprise Edition)** (`Executive Office` runs the 6-stage verification loop + `.proof/EVIDENCE.md`; `Advisory Office` verifies all claims directly under `STRICT READ-ONLY`). Applies whenever the active workspace uses the Dual-Office architecture (contains `CHARTER.md` + `DECISIONS_LOG.md`, or `AGENTS.md` defines an Executive/Advisory Office, or the user asks for Dual-Office / المكتب الاستشاري / المكتب التنفيذي workflows):
 
 1. **Hard Read-Only Boundary:** An Advisory/QA Office (`*-advisory-office`) MUST treat the Executive repository as **STRICT READ-ONLY** — never create, edit, delete, stage, commit, or run state-mutating commands inside it. Write reports, ADRs, and research only inside the advisory folder.
 2. **Evidence Over Claims:** Never trust handoff summaries alone. Verify directly against actual source files, SQL migrations, `git diff`, unmocked test results, and live browser inspection (`P0/P1/P2` with `file:line`).

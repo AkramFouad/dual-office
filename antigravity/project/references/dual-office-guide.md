@@ -1,14 +1,26 @@
 # Dual-Office Engineering OS Guide
 
-> Part of **gemini-proof v2.0** by AKRAM-FOUAD
+> Part of **gemini-proof v2.1** by AKRAM-FOUAD
 
-Use **Dual-Office Mode** for multi-phase builds, production enterprise apps, regulated workflows, or high-stakes revivals of existing (`brownfield`) systems where self-grading by a single agent creates dangerous blind spots.
+Use **Dual-Office Mode** when project complexity or risk means single-agent self-grading would leave dangerous blind spots. Do NOT over-engineer small tasks — triage first using the table below.
 
-> **Antigravity Plugin Integration:** When installed globally in Antigravity, the bundled `dual-office-governance` plugin (`v2.4.0`) provides 6 progressive skills (`dual-office-bootstrap`, `dual-office-adopt-existing`, `dual-office-phase-gate`, `dual-office-live-ux-audit`, `dual-office-design-contract`, `dual-office-model-orchestration`) plus conditional enforcement rules.
+> **Antigravity Plugin Integration:** When installed globally in Antigravity, the bundled `dual-office-governance` plugin (`v2.5.0`) provides 6 progressive skills (`dual-office-bootstrap`, `dual-office-adopt-existing`, `dual-office-phase-gate`, `dual-office-live-ux-audit`, `dual-office-design-contract`, `dual-office-model-orchestration`) plus conditional enforcement rules.
 
 ---
 
-## 1. Two-Office Separation of Powers
+## 0. 30-Second Mode Triage Matrix (Avoid Over-Engineering)
+
+| Task / Project Profile | Recommended Mode | Overhead & Guardrails |
+|---|---|---|
+| Typo, 1–2 file tweak, quick CLI check | **`Lite`** | Inline verification; zero `.proof/` files |
+| Single-feature task in 1 domain (no schema/auth redesign) | **`Standard`** | 6-stage loop + `.proof/EVIDENCE.md` |
+| Multi-file single-repo build (1–2 weeks) | **`Deep`** | `.proof/` + `templates/gates/*` + checkpoints |
+| Medium app needing extra safety without 2 folders | **`Dual-Office Lite`** | Build in `Deep` + `templates/gates/*` -> open **1 fresh Read-Only chat** (`Single-Pass Gate`: `git diff` + `templates/audit/ux-smoke.mjs`) |
+| Multi-phase enterprise system, financial/security core, or live `Brownfield` revival | **`Full Dual-Office`** | Separated `<project>/` + `<project>-advisory-office/` (`CHARTER.md`, `DECISIONS_LOG.md`, 3-lens forensic gates, live browser audit, Routing Cards) |
+
+---
+
+## 1. Two-Office Separation of Powers (`Full Dual-Office`)
 
 | Workspace | Role | Write Boundary | Source of Truth |
 |---|---|---|---|
@@ -17,25 +29,27 @@ Use **Dual-Office Mode** for multi-phase builds, production enterprise apps, reg
 
 ## 2. Greenfield vs. Brownfield Onboarding
 
-- **New Project (`Bootstrap`):** Initialize `<project>/` with lean `AGENTS.md`, deterministic unified `gate`, optional `PreToolUse` command guard, and `docs/handoffs/`. Initialize `<project>-advisory-office/` with `CHARTER.md`, `DECISIONS_LOG.md`, `reviews/`, and `research/`.
+- **New Project (`Bootstrap`):** Initialize `<project>/` with lean `AGENTS.md`, deterministic unified `gate` (`templates/gates/`), `PreToolUse` command guard (`templates/hooks/`), and `docs/handoffs/`. Initialize `<project>-advisory-office/` with `CHARTER.md`, `DECISIONS_LOG.md`, `reviews/`, and `research/`.
 - **Existing / Released Project (`Adopt Existing`):**
   1. Run a read-only **Baseline Audit** in the Advisory Office (`reviews/baseline-audit.md`) mapping live functionality, schema, tests, and risks.
   2. Record backwards-compatibility rules in `ADR-001` (`DECISIONS_LOG.md`) before changing any code.
   3. Install a non-invasive **Ratchet Gate** in `<project>/` that freezes existing migration SHAs (forward-only migrations only) and never weakens passing tests.
   4. Route work on an isolated branch into the matching track: `New Feature`, `Resume Unfinished Work`, `Bugfix / Refactor`, or `UI/UX Modernization`.
 
-## 3. Design-First & Live Browser Verification
+## 3. Hard Guardrails & Non-Antigravity CLI Fallback
 
-- **Design Contract Before UI Waves:** Lock CSS palette tokens, typography rules (including Arabic `RTL` ligature isolation and `On-Prem Zero-CDN` bundling), `Rule of One Primary CTA + Slide-Over Drawers`, and an archived visual mockup (`research/assets/`) inside an explicit Design System `ADR`.
-- **Live Browser Readiness Audit:** Inspect the running application via real browser sessions across roles, locales (`RTL` / `LTR`), and viewports (`1280px`, `768px`, `375px`), capturing `0` console/page errors, `0` `403/5xx`/CSP violations, and `0px` horizontal overflow — never rely on backend integration tests alone to declare UI readiness.
+To enforce discipline mechanically rather than by prompt memory alone, drop in the ready templates from `templates/` in the `gemini-proof` repository:
+- **Deterministic Gates (`templates/gates/`):** `gate-node.mjs`, `gate-python.py`, `gate-generic.sh`, `gate-generic.ps1`.
+- **`PreToolUse` Safety Hook (`templates/hooks/`):** `hooks.json` + `guard-command.mjs` (blocks `DROP DATABASE`, `TRUNCATE TABLE`, schema push shortcuts, `git push --force`, `git reset --hard`, and mutating commands targeting `GEMINI_PROOF_READONLY_DIR`).
+- **Live UX Smoke Auditor (`templates/audit/ux-smoke.mjs`):** When working in `Gemini CLI` or CI without Antigravity's built-in `browser` subagent, run `node ux-smoke.mjs --url http://localhost:<PORT>` to audit `1280px` / `768px` / `375px` viewports, console errors, HTTP `>=400` responses, and `0px` horizontal overflow automatically.
 
-## 4. Forensic Phase & Feature Gates (`HOLD` vs. `APPROVED`)
+## 4. Design-First & Forensic Phase Gates (`HOLD` vs. `APPROVED`)
 
-Every Phase or Wave gate in the Advisory Office checks actual diffs, migrations, unmocked DB/API test results, and live browser screenshots (never trusting handoff prose alone):
-
-1. Report starts immediately with verdict: **`APPROVED`** or **`HOLD`**.
-2. Rank defects strictly as **`P0` (Blocker)**, **`P1` (Must Fix)**, or **`P2` (Polish)** citing exact `file:line` and failing scenario.
-3. Verify zero applied-migration drift, zero weakened assertions (`Ratchet`), and clean `git status` in `<project>/` (`STRICT READ-ONLY`).
+- **Design Contract Before UI Waves:** Lock CSS palette tokens, typography rules (including Arabic `RTL` ligature isolation and `On-Prem Zero-CDN` bundling), `One Primary CTA + Slide-Over Drawers`, and an archived visual mockup (`research/assets/`) inside an explicit Design System `ADR`.
+- **Forensic Audit Discipline:** Every gate in the Advisory Office checks actual diffs, migrations, unmocked DB/API tests, and live browser screenshots (never trusting handoff prose alone):
+  1. Start immediately with verdict: **`APPROVED`** or **`HOLD`**.
+  2. Rank defects strictly as **`P0` (Blocker)**, **`P1` (Must Fix)**, or **`P2` (Polish)** citing exact `file:line`.
+  3. Verify zero applied-migration drift, zero weakened assertions (`Ratchet`), and clean `git status` in `<project>/`.
 
 ## 5. Golden Conversation Lifecycle, Anti-429 & Dynamic Model Routing
 

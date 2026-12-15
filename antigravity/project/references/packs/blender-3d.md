@@ -1,6 +1,6 @@
 # 3D Games & Blender Pipeline
 
-> Part of **gemini-proof v2.0** by AKRAM-FOUAD
+> Optional Domain Pack for **gemini-proof v2.1** by AKRAM-FOUAD
 
 Use Blender as the default 3D modeling and asset-processing tool for 3D games and assets. Do not hand-write mesh geometry arrays or ship placeholder cubes when real assets can be sourced or scripted.
 
@@ -16,7 +16,7 @@ Use Blender as the default 3D modeling and asset-processing tool for 3D games an
 
 1. **Pick the target** (ask only if unclear and costly to reverse).
 2. **Write an asset brief in `README.md`:** art style, scale (`1 Blender unit = 1 meter`), triangle/texture/material/file-size budgets, and target FPS.
-3. **Search before modeling:** Apply `~/.gemini/gemini-proof-references/toolbox-and-github.md` (templates, loaders, shaders) and check CC0 asset libraries first. Record all third-party assets and licenses in `CREDITS.md`. Model only what cannot be reused or must be bespoke.
+3. **Search before modeling:** Apply `references/toolbox-and-github.md` (templates, loaders, shaders) and check CC0 asset libraries first. Record all third-party assets and licenses in `CREDITS.md`. Model only what cannot be reused or must be bespoke.
 4. **Script repeatably in Blender (`bpy`):** Keep the Python build script alongside the `.blend` file. Name all objects, apply transforms, set clean origins, UV-unwrap, use PBR materials (`Principled BSDF`), and stay within polygon budgets. Verify `blender --version` and consult matching API docs (`docs.blender.org/api/current`) rather than guessing.
 5. **Run headless:**
    ```bash

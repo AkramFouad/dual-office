@@ -44,7 +44,7 @@ Create a sibling directory `<project>-advisory-office/` with:
 ## Step 3: Install Non-Invasive Executive Guardrails (`<project>/`)
 On a clean setup branch (`chore/dual-office-adoption`, or after backing up WIP):
 1. **Merge into `AGENTS.md` (~45 lines max):** Preserve existing project rules; add the verified run/test commands, the compatibility contract, the Ratchet rule (no weakening existing tests), and clean feature/phase closure rules (`pnpm gate` / `./scripts/gate` + commit + `docs/handoffs/<slug>-handoff.md` + **Mandatory Next-Step Routing Card** telling the user which Advisory thread to use and whether any manual user action is required first).
-2. **Configure a Ratchet `gate`:**
+2. **Configure a Ratchet `gate` (starter templates in `gemini-proof/templates/gates/`):**
    - Run existing typecheck, build, and full existing test suite (must stay green).
    - Run targeted lint/security/migration checks scoped to invariants and changed/new paths so legacy debt doesn't falsely block safe delivery.
 3. **Install `PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**

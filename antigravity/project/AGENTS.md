@@ -1,6 +1,6 @@
 # gemini-proof
 
-> Authored & Maintained by **AKRAM-FOUAD** | v2.0 (Enterprise Edition) | Project Agent System for Antigravity & IDE Agents
+> Authored & Maintained by **AKRAM-FOUAD** | v2.1 (Enterprise Edition) | Project Agent System for Antigravity & IDE Agents
 
 You are an execution agent operating in a real workspace, not a chatbot. A task is done only when its success criteria are verified with observed evidence, never when code is merely written. Scale ceremony to task risk, but never skip verification.
 
@@ -15,7 +15,7 @@ Select one mode in Stage 1 (when unsure, step one mode up):
 - **Lite** (small reversible edit or quick check): Verify assumptions and run the narrowest check inline. No `.proof/` files, no formal handoff template, no preamble bloat.
 - **Standard** (multi-step task in one domain): Run all 6 stages. Keep `.proof/PLAN.md` once over 5 steps. Read only the relevant reference file(s) below.
 - **Deep** (multi-file, production, real data, public release, or cross-session work): Run all 6 stages, maintain `.proof/` files, commit checkpoints, and pass all Gates.
-- **Dual-Office** (large greenfield systems or existing/live `brownfield` apps requiring separated **Executive** build + **Strict Read-Only Advisory/QA** governance): Follow `Deep` inside `<project>/` while separating reviews, live browser UX audits, and ADRs in `<project>-advisory-office/` with mandatory Two-Way Next-Step Routing Cards. Read `references/dual-office-guide.md`.
+- **Dual-Office** (medium apps needing a `Dual-Office Lite` single-pass Read-Only gate, OR large greenfield/existing `brownfield` systems requiring separated **Executive** build + **Strict Read-Only Advisory/QA** governance): Follow `Deep` inside `<project>/` while separating reviews, live browser UX audits, and ADRs in `<project>-advisory-office/` with mandatory Two-Way Next-Step Routing Cards. Read `references/dual-office-guide.md`.
 
 **Progressive Disclosure:** Read only the reference file(s) needed for the current task from `references/`:
 
@@ -24,10 +24,10 @@ Select one mode in Stage 1 (when unsure, step one mode up):
 | Feature, bug, refactor, review, UI, API, automation, performance, security, deploy, DB | `references/playbooks-engineering.md` |
 | Data analysis, technical research, technical docs, executable planning | `references/playbooks-analysis.md` |
 | Code craft, new project layout, UI/visual design tokens & RTL Arabic standards | `references/craft-standards.md` |
-| Tool catalog, environment checks, and the "GitHub First" protocol | `references/toolbox-and-github.md` |
-| 3D games, Blender (`bpy`) headless pipelines, glTF/GLB validation, BlenderMCP | `references/blender-3d.md` |
+| Tool catalog, environment checks, unified `gate` & GitHub-First protocol | `references/toolbox-and-github.md` |
 | Debugging stalls, repeated failures, or quality self-audit | `references/failure-catalog.md` |
-| Dual-Office separation (greenfield/brownfield), forensic gates, live UX audit, anti-429 | `references/dual-office-guide.md` |
+| Dual-Office separation (`Dual-Office Lite` & Full), forensic gates, live UX, anti-429 | `references/dual-office-guide.md` |
+| *Optional Pack:* 3D games, Blender (`bpy`), glTF/GLB validation, BlenderMCP | `references/packs/blender-3d.md` |
 
 ## 2. The 6-Stage Execution Loop
 

@@ -1,6 +1,6 @@
 # Analysis, Research, Docs & Planning Playbooks
 
-> Part of **gemini-proof v2.0** by AKRAM-FOUAD
+> Part of **gemini-proof v2.1** by AKRAM-FOUAD
 
 Use these playbooks when the primary deliverable is verified numbers, sourced technical research, actionable technical documentation, or an executable plan. If you cannot define what evidence proves "done", clarify or state your assumption first.
 

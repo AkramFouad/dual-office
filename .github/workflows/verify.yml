@@ -1,0 +1,43 @@
+name: Verify gemini-proof
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/*'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify-windows:
+    name: Windows Verification (PowerShell)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run scripts/verify.ps1
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1
+
+  verify-linux:
+    name: Linux Verification (Bash)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run scripts/verify.sh
+        shell: bash
+        run: bash ./scripts/verify.sh
