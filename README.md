@@ -18,6 +18,26 @@
 
 ---
 
+## See It in 10 Seconds
+
+**1. Hard `PreToolUse` Guardrail ([`templates/hooks/guard-command.mjs`](templates/hooks/guard-command.mjs)):**
+```json
+// Blocked before execution (works on Linux, macOS, and Windows PowerShell UTF-8/UTF-16 BOM stdin):
+{"decision":"deny","reason":"Blocked DROP DATABASE."}
+```
+
+**2. Observed Proof Ledger (never "should work"):**
+
+| Criterion | Check | Observed Result | Status |
+|---|---|---|---|
+| Non-privileged role blocked (`403`) | `vitest run test/users-rbac.integration.spec.ts` | `12/12 passed` (`403 PRIVILEGE_ESCALATION_FORBIDDEN`) | pass |
+| Responsive UI at `375/768/1280px` | `node templates/audit/ux-smoke.mjs --url http://localhost:3000` | `0` console errors, `0` HTTP `>=400`, `0px` overflow | pass |
+| Staging TLS reverse-proxy check | Pending staging cert provisioning | Not tested locally | not verified |
+
+> Explore full real-world templates in [`examples/evidence-ledger-sample.md`](examples/evidence-ledger-sample.md) and [`examples/phase-gate-sample.md`](examples/phase-gate-sample.md).
+
+---
+
 ## What's New in `v2.1` (Hard Guardrails & Modular Polish)
 
 1. **Drop-In Hard Guardrail Templates (`templates/`):**
@@ -40,6 +60,7 @@ gemini-proof/
 ├── LICENSE                                # MIT License (AKRAM-FOUAD)
 ├── .gitattributes                         # Clean LF/CRLF line-ending enforcement
 ├── .github/workflows/verify.yml           # Cross-OS GitHub Actions CI (Windows + Linux)
+├── examples/                              # Sample Evidence Ledger & Read-Only Phase Gate report
 ├── install.ps1                            # 1-command Windows installer (Core + Packs + Plugin)
 ├── install.sh                             # 1-command macOS/Linux installer (Core + Packs + Plugin)
 ├── core/
