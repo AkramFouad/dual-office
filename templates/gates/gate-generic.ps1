@@ -1,28 +1,36 @@
 <#
 .SYNOPSIS
-    Deterministic generic gate runner template from gemini-proof v2.1
+    Deterministic generic gate runner template from dual-office v3.0
 #>
 $ErrorActionPreference = "Stop"
 
 # Configure checks as @{ Name = "..."; Command = "..." }
 $Checks = @(
-    @{ Name = "Status check"; Command = "git status --short" }
     # @{ Name = "Lint"; Command = "<your-lint-command>" }
     # @{ Name = "Tests"; Command = "<your-test-command>" }
     # @{ Name = "Build"; Command = "<your-build-command>" }
 )
 
+if ($Checks.Count -eq 0) {
+    Write-Host "NOT VERIFIED: configure required checks first"
+    exit 2
+}
 $Rows = @()
 foreach ($Check in $Checks) {
     Write-Host "`n[GATE] Running $($Check.Name): $($Check.Command)" -ForegroundColor Cyan
+    if ([string]::IsNullOrWhiteSpace($Check.Command)) {
+        Write-Host "NOT VERIFIED: empty check"
+        exit 2
+    }
+    $global:LASTEXITCODE = 0
     Invoke-Expression $Check.Command
     if ($LASTEXITCODE -ne 0) {
         $Rows += "| $($Check.Name) | ``$($Check.Command)`` | FAIL (exit $LASTEXITCODE) |"
         Write-Host "`n| Check | Command | Status |`n|---|---|---|"
         $Rows | ForEach-Object { Write-Host $_ }
-        exit $LASTEXITCODE
+        exit 1
     }
-    $Rows += "| $($Check.Name) | ``$($Check.Command)`` | pass |"
+    $Rows += "| $($Check.Name) | ``$($Check.Command)`` | PASS |"
 }
 
 Write-Host "`n| Check | Command | Status |`n|---|---|---|"

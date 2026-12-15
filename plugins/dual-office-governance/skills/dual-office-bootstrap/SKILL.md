@@ -1,7 +1,7 @@
 ---
 name: dual-office-bootstrap
 description: >-
-  Initialize the Dual-Office Engineering OS for any new software project by scaffolding an
+  Initialize the Dual-Office for any new software project by scaffolding an
   Executive workspace (AGENTS.md, unified gate, PreToolUse command guard, docs/handoffs) and an
   independent strictly Read-Only Advisory & QA Office (AGENTS.md, CHARTER.md, DECISIONS_LOG.md,
   reviews/, research/). Use when starting a new project with separate Executive and Advisory offices.
@@ -52,10 +52,28 @@ Create lean, deterministic guardrails inside `<project>/`:
    - Phase closure condition: unified `gate` passes against real backing services + clean Git commit + `docs/handoffs/phase-N-handoff.md` + **Mandatory Next-Step Routing Card** giving the user a ready-to-copy Advisory Gate prompt and specifying whether to open a new Advisory conversation (`/teamwork [skip-interview]` vs standard live browser) or return to the same Advisory conversation for `HOLD` fixes.
 
 2. **Deterministic Unified Gate (`package.json` / `scripts/gate`):**
-   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit (starter templates available in `gemini-proof/templates/gates/`).
+   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit (starter templates available in `dual-office/templates/gates/`).
 
 3. **`PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**
-   - Register a Node/cross-platform `PreToolUse` command hook on shell commands (`run_command`, starter templates in `gemini-proof/templates/hooks/`) returning JSON `{ decision }`:
+   - Merge the host-specific configuration from `templates/hooks/README.md`. Confirm the hook runs before relying on it. Its shell text patterns only cover selected commands. Configure secrets, approval prompts and workspace isolation through host policy.
+
+4. **Directories:** `reviews/` and `research/` (create `.gitkeep` or initial `phase-0-prep.md` if ready).
+
+## Step 3: Scaffold the Executive Workspace (`<project>/`)
+Create lean, deterministic guardrails inside `<project>/`:
+
+1. **`AGENTS.md` (~45 lines max — keep context lean):**
+   - Authoritative docs (`docs/ARCHITECTURE.md`, schema doc, workflows/security doc).
+   - Unified verification command (`pnpm gate` / `make gate` / `./scripts/gate.*`).
+   - The project's 5 Non-Negotiable Invariants.
+   - Strict Scope & Migration discipline: build ONLY the active phase; explicit versioned SQL migrations only (forbid auto-push shortcuts); NEVER weaken or delete prior tests.
+   - Phase closure condition: unified `gate` passes against real backing services + clean Git commit + `docs/handoffs/phase-N-handoff.md` + **Mandatory Next-Step Routing Card** giving the user a ready-to-copy Advisory Gate prompt and specifying whether to open a new Advisory conversation (`/teamwork [skip-interview]` vs standard live browser) or return to the same Advisory conversation for `HOLD` fixes.
+
+2. **Deterministic Unified Gate (`package.json` / `scripts/gate`):**
+   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit (starter templates available in `dual-office/templates/gates/`).
+
+3. **`PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**
+   - Register a Node/cross-platform `PreToolUse` command hook on shell commands (`run_command`, starter templates in `dual-office/templates/hooks/`) returning JSON `{ decision }`:
      - **`deny`:** Destructive/bypass commands (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`, schema push shortcuts like `drizzle-kit push`, `prisma db push --force-reset`, `git push --force`, `git reset --hard`, reading/printing secrets).
      - **`ask` (`force_ask`):** High-impact external commands (`git push`, destructive container volume wipe `docker compose down -v`, external CLI delegation).
      - **`allow`:** Safe dev/test commands (`pnpm gate`, `git status`, `git diff`, migrations check, unit/integration tests).

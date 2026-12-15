@@ -1,14 +1,14 @@
 ---
 name: dual-office-adopt-existing
 description: >-
-  Adopt the Dual-Office Engineering OS onto an existing, mature, or already-released codebase
+  Adopt the Dual-Office onto an existing, mature, or already-released codebase
   (brownfield repository) to safely add new features, resume unfinished work, fix production bugs,
   or modernize UI/UX without breaking live functionality or rewriting applied migrations.
 ---
 
 # Dual-Office Adoption for Existing & Released Projects (Brownfield Protocol)
 
-Onboarding an existing codebase onto the Dual-Office Engineering OS (`Executive + Read-Only Advisory/QA`) requires protecting what already works in production while establishing strict gates for all new and resumed work.
+Onboarding an existing codebase onto the Dual-Office (`Executive + Read-Only Advisory/QA`) requires protecting what already works in production while establishing strict gates for all new and resumed work.
 
 ## Golden Brownfield Safety Rules (Non-Negotiable)
 1. **Zero Destructive Overwrites:** NEVER overwrite existing `AGENTS.md`, `package.json`, CI configs, or applied SQL migrations — merge lean guardrails alongside existing conventions and append only new additive migrations.
@@ -44,11 +44,11 @@ Create a sibling directory `<project>-advisory-office/` with:
 ## Step 3: Install Non-Invasive Executive Guardrails (`<project>/`)
 On a clean setup branch (`chore/dual-office-adoption`, or after backing up WIP):
 1. **Merge into `AGENTS.md` (~45 lines max):** Preserve existing project rules; add the verified run/test commands, the compatibility contract, the Ratchet rule (no weakening existing tests), and clean feature/phase closure rules (`pnpm gate` / `./scripts/gate` + commit + `docs/handoffs/<slug>-handoff.md` + **Mandatory Next-Step Routing Card** telling the user which Advisory thread to use and whether any manual user action is required first).
-2. **Configure a Ratchet `gate` (starter templates in `gemini-proof/templates/gates/`):**
+2. **Configure a Ratchet `gate` (starter templates in `dual-office/templates/gates/`):**
    - Run existing typecheck, build, and full existing test suite (must stay green).
    - Run targeted lint/security/migration checks scoped to invariants and changed/new paths so legacy debt doesn't falsely block safe delivery.
 3. **Install `PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**
-   - Block (`deny`) `DROP DATABASE`, `TRUNCATE`, destructive schema push (`drizzle-kit push`, `prisma db push --force-reset`), `git push --force`, `git reset --hard`, and secret exfiltration; require confirmation (`force_ask`) for `git push` or destructive volume resets.
+   - Merge the matching shell filter from `templates/hooks/README.md` and test it with safe fixtures. Keep credential controls, external action approvals and read-only boundaries in the host.
 4. **Create `docs/handoffs/`** for structured two-way handoffs back to the Advisory Office.
 
 ---
@@ -76,7 +76,7 @@ On a clean setup branch (`chore/dual-office-adoption`, or after backing up WIP):
 
 ## Copy-Paste Onboarding Prompt (Paste Inside Any Existing Project Folder)
 ```markdown
-استخدم مهارة `dual-office-adopt-existing` لربط هذا المشروع القائم بمنهجية المكتبَين (`Dual-Office Engineering OS`) بأمان تام دون كسر أي ميزة أو بيانات قائمة:
+استخدم مهارة `dual-office-adopt-existing` لربط هذا المشروع القائم بمنهجية المكتبَين (`Dual-Office`) بأمان تام دون كسر أي ميزة أو بيانات قائمة:
 1. افحص المستودع قرائياً أولاً (`git status`, `git log`, البنية، الهجرات، الاختبارات، التشغيل الحالي).
 2. أنشئ المكتب الاستشاري المستقل (`<project>-advisory-office`) مع `reviews/baseline-audit.md` و`ADR-001` لتثبيت خط الأساس والتوافق العكسي.
 3. أضف حواجز المكتب التنفيذي (`AGENTS.md` مدمج دون مسح القواعد القائمة + `Ratchet gate` + خطاف `PreToolUse` + `docs/handoffs/`) على فرع نظيف.

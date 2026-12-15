@@ -1,23 +1,27 @@
 #!/usr/bin/env bash
-# Deterministic generic gate runner template from gemini-proof v2.1
+# Deterministic generic gate runner template from dual-office v3.0
 set -euo pipefail
 
 # Configure checks as "Name|Command"
 CHECKS=(
-  "Status check|git status --short"
   # "Lint|<your-lint-command>"
   # "Tests|<your-test-command>"
   # "Build|<your-build-command>"
 )
 
+if [ "${#CHECKS[@]}" -eq 0 ]; then
+  echo 'NOT VERIFIED: configure required checks first'
+  exit 2
+fi
 ROWS=()
 for entry in "${CHECKS[@]}"; do
   NAME="${entry%%|*}"
   CMD="${entry#*|}"
   echo ""
   echo "[GATE] Running $NAME: $CMD"
+  if [[ -z "${CMD//[[:space:]]/}" ]]; then echo "NOT VERIFIED: empty check"; exit 2; fi
   if eval "$CMD"; then
-    ROWS+=("| $NAME | \`$CMD\` | pass |")
+    ROWS+=("| $NAME | \`$CMD\` | PASS |")
   else
     ROWS+=("| $NAME | \`$CMD\` | FAIL |")
     echo ""

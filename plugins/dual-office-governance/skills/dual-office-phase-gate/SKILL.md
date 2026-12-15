@@ -9,7 +9,7 @@ description: >-
 
 # Dual-Office Forensic Phase Gate & HOLD Re-Verification
 
-Verify delivered work exclusively from actual code, SQL migrations, `git diff`, and real integration test implementations while keeping the Executive workspace **100% STRICT READ-ONLY**.
+Verify delivered work exclusively from actual code, SQL migrations, `git diff`, and real integration test implementations while keeping the Executive workspace **STRICT READ-ONLY**.
 
 ## Strict Rules
 - NEVER create, edit, delete, stage, commit, or run state-mutating commands inside the Executive repository (`<project>`).
@@ -36,7 +36,7 @@ Run read-only Git checks on `<project>`:
    - Read integration tests directly: verify real PostgreSQL/DB concurrency tests (`Promise.all` races, `23505`/`409` conflict mapping, `42501` trigger rejections), hostile/malformed inputs, error-boundary consistency (`400/403/404/409` vs uncaught `500`), UI `Idempotency-Key` stability across retries, and responsive `RTL/LTR` / `Zero CDN` hygiene.
 
 ### Step 3: Optional Cross-Model Second Opinion (`Codex Read-Only`)
-- If `codex` CLI is available and healthy, run:
+- If the owner authorized external review and source sharing, and `codex` CLI is available and healthy, run:
   `codex exec -s read-only -C <project> --ephemeral --output-last-message <advisory>/research/codex-phase-N.txt "<concise audit prompt on git diff prev..head>"`
 - Independently verify every item `Codex` reports against actual source lines before including it.
 - If `codex exec` fails (e.g., config or quota error), log the reason transparently in 1 line and proceed — never touch user global CLI configs.
@@ -45,7 +45,7 @@ Run read-only Git checks on `<project>`:
 Write `<advisory>/reviews/phase-N-gate.md` (1–2 concise pages, zero bloat):
 1. **Header:** Date, inspected commit(s), Score (`/10`), Verdict (**`✅ APPROVED`** or **`⛔ HOLD`**), counts (`P0 / P1 / P2`), and 1-line note on second opinion if applicable.
 2. **Verified Passes:** Concrete items proven in code with `[file](file:///...)` links.
-3. **Findings Tables (`P0` Blockers, `P1` Must-Fix, `P2` Improvements):** Exact `file:line`, failure/exploit path, and exact fix. (Zero `P0` + Zero `P1` => `APPROVED`; any `P0` or `P1` => `HOLD`).
+3. **Findings Tables (`P0` Blockers, `P1` Must-Fix, `P2` Improvements):** Exact `file:line`, failure/exploit path, and exact fix. (Require all acceptance evidence and zero `P0` or `P1` findings for `APPROVED`. Missing required evidence means `HOLD`).
 4. **Copy-Paste Executive Directive:**
    - On **`HOLD`**: numbered surgical fix instructions (specifying explicitly whether SQL migrations must remain untouched) + required regression tests + `gate` re-run.
    - On **`APPROVED`**: Phase N formal closure + precise Phase N+1 scope, invariants, deferred `P2` items to fold in, and closure criteria.

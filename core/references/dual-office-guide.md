@@ -1,10 +1,10 @@
-# Dual-Office Engineering OS Guide
+# Dual-Office Review Guide
 
-> Part of **gemini-proof v2.1** by AKRAM-FOUAD
+> Part of **dual-office v3.0** (formerly gemini-proof) by AKRAM-FOUAD
 
 Use **Dual-Office Mode** when project complexity or risk means single-agent self-grading would leave dangerous blind spots. Do NOT over-engineer small tasks — triage first using the table below.
 
-> **Antigravity Plugin Integration:** When installed globally in Antigravity, the bundled `dual-office-governance` plugin (`v2.5.0`) provides 6 progressive skills (`dual-office-bootstrap`, `dual-office-adopt-existing`, `dual-office-phase-gate`, `dual-office-live-ux-audit`, `dual-office-design-contract`, `dual-office-model-orchestration`) plus conditional enforcement rules.
+> **Antigravity Plugin Integration:** When installed globally in Antigravity, the bundled `dual-office-governance` plugin (`v3.0.0`) provides 6 progressive skills (`dual-office-bootstrap`, `dual-office-adopt-existing`, `dual-office-phase-gate`, `dual-office-live-ux-audit`, `dual-office-design-contract`, `dual-office-model-orchestration`) plus conditional enforcement rules.
 
 ---
 
@@ -24,7 +24,7 @@ Use **Dual-Office Mode** when project complexity or risk means single-agent self
 
 | Workspace | Role | Write Boundary | Source of Truth |
 |---|---|---|---|
-| **Executive Office** (`<project>/`) | Plans, writes code, writes migrations, runs `gate`, commits clean checkpoints | Full read/write inside `<project>/` | `gemini-proof` 6-stage loop + `AGENTS.md` + `docs/handoffs/` |
+| **Executive Office** (`<project>/`) | Plans, writes code, writes migrations, runs `gate`, commits clean checkpoints | Full read/write inside `<project>/` | `dual-office` 6-stage loop + `AGENTS.md` + `docs/handoffs/` |
 | **Advisory & QA Office** (`<project>-advisory-office/`) | Audits architecture, security, DB, real tests, and live UI; issues `HOLD` / `APPROVED` | **`STRICT READ-ONLY`** on `<project>/`; writes reports/ADRs inside `<project>-advisory-office/` only | `CHARTER.md`, `DECISIONS_LOG.md`, `reviews/`, `research/` |
 
 ## 2. Greenfield vs. Brownfield Onboarding
@@ -36,11 +36,12 @@ Use **Dual-Office Mode** when project complexity or risk means single-agent self
   3. Install a non-invasive **Ratchet Gate** in `<project>/` that freezes existing migration SHAs (forward-only migrations only) and never weakens passing tests.
   4. Route work on an isolated branch into the matching track: `New Feature`, `Resume Unfinished Work`, `Bugfix / Refactor`, or `UI/UX Modernization`.
 
-## 3. Hard Guardrails & Non-Antigravity CLI Fallback
+## 3. Checks and platform limits
 
-To enforce discipline mechanically rather than by prompt memory alone, drop in the ready templates from `templates/` in the `gemini-proof` repository:
+Use the adaptable templates from `templates/` in the `dual-office` repository:
 - **Deterministic Gates (`templates/gates/`):** `gate-node.mjs`, `gate-python.py`, `gate-generic.sh`, `gate-generic.ps1`.
-- **`PreToolUse` Safety Hook (`templates/hooks/`):** `hooks.json` + `guard-command.mjs` (blocks `DROP DATABASE`, `TRUNCATE TABLE`, schema push shortcuts, `git push --force`, `git reset --hard`, and mutating commands targeting `GEMINI_PROOF_READONLY_DIR`).
+- **Shell filters:** Use the matching Antigravity or Gemini CLI configuration from `templates/hooks/`. A command filter can miss writes. With `DUAL_OFFICE_READONLY_DIR` (legacy `GEMINI_PROOF_READONLY_DIR`) set, it restricts the whole shell session to basic Git inspection. Require host read-only permissions for the review workspace. Run builds or tests in an isolated copy and write reports outside the reviewed tree.
+- **Evidence:** Require observations for every acceptance criterion. An unavailable observation or a gate exit of 2 means `NOT VERIFIED` and blocks approval. The human owner decides whether to release.
 - **Live UX Smoke Auditor (`templates/audit/ux-smoke.mjs`):** When working in `Gemini CLI` or CI without Antigravity's built-in `browser` subagent, run `node ux-smoke.mjs --url http://localhost:<PORT>` to audit `1280px` / `768px` / `375px` viewports, console errors, HTTP `>=400` responses, and `0px` horizontal overflow automatically.
 
 ## 4. Design-First & Forensic Phase Gates (`HOLD` vs. `APPROVED`)

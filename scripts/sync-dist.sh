@@ -43,8 +43,8 @@ sync_target() {
   fi
 }
 
-sync_target "$REPO_ROOT/antigravity/global/gemini-proof-references" "~/.gemini/gemini-proof-references/"
-sync_target "$REPO_ROOT/antigravity/project/references" "references/"
-sync_target "$REPO_ROOT/gemini/gemini-proof/references" "references/"
+sync_target "$REPO_ROOT/antigravity/global/dual-office-references" "~/.gemini/dual-office-references/"
+sync_target "$REPO_ROOT/project/references" "references/"
+sync_target "$REPO_ROOT/gemini/dual-office/references" "references/"
 
 echo "[OK] Synced canonical references and optional packs into 3 distribution targets."

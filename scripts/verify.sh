@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# gemini-proof v2.1 Verification Suite (macOS / Linux)
+# dual-office v3.0.0 Verification Suite (macOS / Linux)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -8,22 +8,19 @@ PACKS_DIR="$REPO_ROOT/packs"
 TEMPLATES_DIR="$REPO_ROOT/templates"
 PLUGIN_ROOT="$REPO_ROOT/plugins/dual-office-governance"
 
-echo "=== Running gemini-proof v2.1 Verification Suite ==="
+echo "=== Running dual-office v3.0.0 Verification Suite ==="
 
-# 1. Anti-hallucination check
+# 1. Project-specific pattern check
 if grep -rnE 'Gemini 3|Gemini 4|Claude|Neon|Carbon|Hydrogen|Opus|Sonnet|3\.1|4\.6|5\.5|Miyar|miyar' "$PLUGIN_ROOT" "$CORE_REFS" "$PACKS_DIR" "$TEMPLATES_DIR"; then
   echo "Error: Forbidden hardcoded model/project reference detected." >&2
   exit 1
 fi
-echo "[PASS] 1. Zero hardcoded model version names or project-specific leaks."
+echo "[PASS] 1. No matches for the configured model and project patterns."
 
 # 2. Parity check (6 core + 1 pack across 3 distributions)
 TMP_EXPECTED="$(mktemp -d)"
-TMP_TEST_FULL="$(mktemp -d)"
-TMP_TEST_CORE="$(mktemp -d)"
-TMP_TEST_PLUGIN="$(mktemp -d)"
 cleanup() {
-  rm -rf "$TMP_EXPECTED" "$TMP_TEST_FULL" "$TMP_TEST_CORE" "$TMP_TEST_PLUGIN"
+  rm -rf "$TMP_EXPECTED"
 }
 trap cleanup EXIT
 
@@ -68,9 +65,9 @@ check_dist() {
   fi
 }
 
-check_dist "$REPO_ROOT/antigravity/global/gemini-proof-references" "~/.gemini/gemini-proof-references/"
-check_dist "$REPO_ROOT/antigravity/project/references" "references/"
-check_dist "$REPO_ROOT/gemini/gemini-proof/references" "references/"
+check_dist "$REPO_ROOT/antigravity/global/dual-office-references" "~/.gemini/dual-office-references/"
+check_dist "$REPO_ROOT/project/references" "references/"
+check_dist "$REPO_ROOT/gemini/dual-office/references" "references/"
 echo "[PASS] 2. Single-Source-of-Truth parity verified across all 3 distributions (7 x 3 = 21 files)."
 
 # 3. Plugin integrity
@@ -101,31 +98,14 @@ printf '{"tool_input":{"CommandLine":"git status"}}' | node "$TEMPLATES_DIR/hook
 printf '{"tool_input":{"CommandLine":"DROP DATABASE prod;"}}' | node "$TEMPLATES_DIR/hooks/guard-command.mjs" | grep -q '"decision":"deny"'
 GEMINI_PROOF_READONLY_DIR=/tmp/exec-ro sh -c 'printf '\''{"tool_input":{"CommandLine":"rm -rf /tmp/exec-ro/src"}}'\'' | node "'"$TEMPLATES_DIR"'/hooks/guard-command.mjs"' | grep -q '"decision":"deny"'
 
-if command -v python3 >/dev/null 2>&1; then
-  python3 -B -m py_compile "$TEMPLATES_DIR/gates/gate-python.py"
-fi
-echo "[PASS] 4. Hard guardrail templates, syntax checks & live PreToolUse tests passed."
+python_cmd=python3
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) python_cmd=python ;;
+esac
+"$python_cmd" -B -c 'import ast,sys,pathlib; ast.parse(pathlib.Path(sys.argv[1]).read_bytes())' "$TEMPLATES_DIR/gates/gate-python.py"
+echo "[PASS] 4. Shell filter templates, syntax checks & fixture-based shell tests passed."
 
-# 5. Dry-run installer tests
-bash "$REPO_ROOT/install.sh" --target "$TMP_TEST_FULL" >/dev/null
-sleep 1
-bash "$REPO_ROOT/install.sh" --target "$TMP_TEST_FULL" >/dev/null
-if grep -rn '~/.gemini/' "$TMP_TEST_FULL/GEMINI.md" "$TMP_TEST_FULL/gemini-proof-references/"; then
-  echo "Error: Unresolved ~/.gemini/ found after install.sh." >&2
-  exit 1
-fi
-[ -s "$TMP_TEST_FULL/gemini-proof-references/packs/blender-3d.md" ]
-PLUGIN_SUBDIRS="$(find "$TMP_TEST_FULL/config/plugins" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
-if [ "$PLUGIN_SUBDIRS" -ne 1 ]; then
-  echo "Error: Expected exactly 1 plugin dir in config/plugins, found $PLUGIN_SUBDIRS." >&2
-  exit 1
-fi
-
-bash "$REPO_ROOT/install.sh" --target "$TMP_TEST_CORE" --core-only >/dev/null
-[ -s "$TMP_TEST_CORE/GEMINI.md" ] && [ -s "$TMP_TEST_CORE/gemini-proof-references/packs/blender-3d.md" ] && [ ! -d "$TMP_TEST_CORE/config/plugins" ]
-
-bash "$REPO_ROOT/install.sh" --target "$TMP_TEST_PLUGIN" --plugin-only >/dev/null
-[ ! -e "$TMP_TEST_PLUGIN/GEMINI.md" ] && [ -s "$TMP_TEST_PLUGIN/config/plugins/dual-office-governance/plugin.json" ]
-echo "[PASS] 5. End-to-end install.sh dry-runs passed."
-
-echo "=== ALL VERIFICATION CHECKS PASSED ==="
+# 5. Run the same executable contracts on both platforms.
+cd "$REPO_ROOT"
+DUAL_OFFICE_TEST_SHELL=bash node --test tests/contracts.test.mjs tests/install.test.mjs tests/review.test.mjs
+echo "[PASS] 5. Behavioral tests and isolated installations passed."

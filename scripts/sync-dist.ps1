@@ -14,9 +14,9 @@ if (-not (Test-Path $SourceRefs)) {
 }
 
 $Targets = @(
-    @{ Dir = (Join-Path $RepoRoot "antigravity\global\gemini-proof-references"); Prefix = "~/.gemini/gemini-proof-references/" },
-    @{ Dir = (Join-Path $RepoRoot "antigravity\project\references"); Prefix = "references/" },
-    @{ Dir = (Join-Path $RepoRoot "gemini\gemini-proof\references"); Prefix = "references/" }
+    @{ Dir = (Join-Path $RepoRoot "antigravity\global\dual-office-references"); Prefix = "~/.gemini/dual-office-references/" },
+    @{ Dir = (Join-Path $RepoRoot "project\references"); Prefix = "references/" },
+    @{ Dir = (Join-Path $RepoRoot "gemini\dual-office\references"); Prefix = "references/" }
 )
 
 $SourceFiles = Get-ChildItem -Path $SourceRefs -Filter "*.md" | Sort-Object Name

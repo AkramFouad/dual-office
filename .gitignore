@@ -1,4 +1,4 @@
-# Local gemini-proof session artifacts
+# Local dual-office session artifacts
 .proof/
 
 # OS and build artifacts
@@ -6,3 +6,4 @@
 Thumbs.db
 __pycache__/
 *.pyc
+node_modules/

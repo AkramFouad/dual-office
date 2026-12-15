@@ -1,43 +1,66 @@
-name: Verify gemini-proof
+name: Verify Dual-Office
 
 on:
   push:
-    branches:
-      - main
-      - 'feat/*'
+    branches: [main, 'feat/**', 'codex/**']
+    tags: ['v*']
   pull_request:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  verify-windows:
-    name: Windows Verification (PowerShell)
-    runs-on: windows-latest
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Windows distribution
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .\scripts\verify.ps1
+      - name: Verify Unix distribution
+        if: runner.os == 'Linux'
+        run: bash scripts/verify.sh
+      - name: Check the walkthrough
+        run: node examples/demo/run.mjs
 
-      - name: Run scripts/verify.ps1
-        shell: pwsh
-        run: powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1
-
-  verify-linux:
-    name: Linux Verification (Bash)
+  browser:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright@1.62.1
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node --test tests/browser.mjs
 
-      - name: Run scripts/verify.sh
-        shell: bash
-        run: bash ./scripts/verify.sh
+  plugin:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate plugin with Google Antigravity CLI 1.5.31
+        shell: pwsh
+        run: |
+          $cli = Join-Path $env:RUNNER_TEMP 'agy.exe'
+          $url = 'https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/windows-x64/cli_windows_x64.exe'
+          $sha = '3908c615d207cade5a119d94c91dfd00de7e23013fffa5fc7892911991de0fe9a24bd4b0a68a191fdf0cc510d44eb03dfd1ddd801973ee62bc5218986782a65f'
+          curl.exe --fail --silent --show-error --retry 2 --output $cli $url
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash $cli -Algorithm SHA512).Hash -ne $sha) {
+            throw 'Failed to verify the pinned CLI download.'
+          }
+          & $cli plugin validate --strict ./plugins/dual-office-governance
+          if ($LASTEXITCODE -ne 0) { throw 'Plugin validation failed.' }

@@ -1,6 +1,7 @@
 // Standalone multi-viewport Playwright live UX smoke auditor (CLI / CI fallback)
-// Part of gemini-proof v2.1 | Requires: npm i -D playwright
+// Part of dual-office v3.0 | Requires: npm i -D playwright
 import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -9,17 +10,17 @@ const outIndex = args.indexOf('--out');
 const targetUrl = urlIndex >= 0 ? args[urlIndex + 1] : '';
 const outDir = outIndex >= 0 ? args[outIndex + 1] : '.proof/ux-smoke';
 
-if (!targetUrl) {
+if (!targetUrl || !/^https?:\/\//i.test(targetUrl)) {
   console.error('Usage: node ux-smoke.mjs --url <http://localhost:PORT> [--out .proof/ux-smoke]');
   process.exit(2);
 }
 
 let chromium;
 try {
-  ({ chromium } = await import('playwright'));
+  ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {
   console.error('Missing dependency: playwright. Install with: npm i -D playwright && npx playwright install chromium');
-  process.exit(1);
+  process.exit(2);
 }
 
 mkdirSync(outDir, { recursive: true });
@@ -29,7 +30,11 @@ const viewports = [
   { name: 'mobile', width: 375, height: 812 },
 ];
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, channel: process.env.DUAL_OFFICE_BROWSER_CHANNEL })
+  .catch(() => {
+    console.error('NOT VERIFIED: cannot launch browser. Check installed Chromium or browser channel.');
+    process.exit(2);
+  });
 const summary = [];
 let hasFailure = false;
 
@@ -74,6 +79,9 @@ try {
       shotPath,
     });
   }
+} catch (error) {
+  console.error('NOT VERIFIED: browser audit incomplete (' + error.name + ')');
+  process.exitCode = 2;
 } finally {
   await browser.close();
 }
@@ -86,4 +94,4 @@ for (const row of summary) {
   );
 }
 
-process.exit(hasFailure ? 1 : 0);
+process.exitCode ??= hasFailure ? 1 : 0;

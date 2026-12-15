@@ -2,19 +2,19 @@
 name: dual-office-live-ux-audit
 description: >-
   Conduct a live browser End-to-End Product, UX, and Customer-Readiness Audit across user roles,
-  desktop/tablet/mobile viewports, and RTL/LTR locales, producing an honest readiness percentage and
+  desktop/tablet/mobile viewports, and RTL/LTR locales, producing observed acceptance counts and
   a 3-wave commercial polish roadmap (v1.1 -> v1.2 -> v1.3). Use after core backend phases pass
   their technical gates or when auditing an app from an end-user perspective.
 ---
 
 # Live End-to-End Product, UX & Customer-Readiness Audit
 
-Technical phase gates verify backend invariants, but real users judge the product through the browser. This skill closes the "90% backend / 30% UI" gap using live browser testing (`browser` subagent) strictly in read-only mode toward the codebase.
+Technical phase gates verify backend invariants, but real users judge the product through the browser. This skill closes the backend vs. interface gap using live browser testing (`browser` subagent) strictly in read-only mode toward the codebase.
 
 ## Execution Rules
 1. **Run WITHOUT `/teamwork`:** Use a single clean Advisory conversation so the `browser` subagent retains tabs/screenshots cleanly and avoids `HTTP 429` quota exhaustion.
-2. **Pass `Model: "flash"`** when invoking the `browser` subagent (unless user explicitly requests another model).
-3. **Never probe URLs with `curl`/shell scripts first:** Let the `browser` subagent navigate and test the live UI directly. (If running outside Antigravity without the built-in `browser` subagent, fall back to the standalone Playwright runner `gemini-proof/templates/audit/ux-smoke.mjs` across `1280px` / `768px` / `375px`.)
+2. Use an available browser tool with owner authorization. Test state changes only in an isolated fixture with disposable data.
+3. **Never probe URLs with `curl`/shell scripts first:** Let the `browser` subagent navigate and test the live UI directly. (If running outside Antigravity without the built-in `browser` subagent, fall back to the standalone Playwright runner `dual-office/templates/audit/ux-smoke.mjs` across `1280px` / `768px` / `375px`.)
 4. **Combine Browser Evidence + Code Citations:** Pair screenshots and console/network observations with exact `file:line` root causes in `apps/web` / `apps/api`.
 
 ## Step 1: Multi-Role, Multi-Viewport Live Walkthrough
@@ -36,15 +36,15 @@ Inspect every pass explicitly for these real-world blockers:
 
 ## Step 3: Write `reviews/<release>-live-ux-audit.md`
 Produce an unvarnished, constructive product audit containing:
-1. **Honest Readiness Breakdown:** Backend `%` vs Frontend/Workflow `%` vs Overall Customer Readiness `%`, plus Nielsen/UX heuristic score and verified console/network counts.
+1. **Coverage:** For each workflow report total, passed, failed and unverified criteria. Only calculate percentages from a stated denominator. Include observed console and network counts.
 2. **4-Axis Gap Inventory (`P0 / P1 / P2` with exact `file:line` & screenshots):**
    - `A)` Visual Design, App Shell, Typography & RTL Craft
    - `B)` Missing Real-World Operational Flows & CRUD
    - `C)` Workflow Continuity, Lookup `403` Deadlocks & Friction
    - `D)` Mobile/Tablet Overflow, Offline Clarity & Console/Seed Hygiene
 3. **3-Wave Elevation Roadmap (Preserving All Backend Invariants):**
-   - **`v1.1` (Usable Release — ~42% -> ~78%):** Close `403` lookup deadlocks via a lean non-financial context endpoint, `F5` session persistence + URL router, fix font/CSP/RTL/overflow bugs, build `App Shell` + `DataTable` + Admin UI + glove-friendly controls.
-   - **`v1.2` (Complete Flows — ~78% -> ~92%):** Lock & apply `dual-office-design-contract`, connect chained end-to-end workflows, interactive trees, inline PDF/image preview, camera scanner with graceful fallback, full printable document suite, and enhanced PDF reports.
-   - **`v1.3` (Commercial Polish — ~92% -> ~98%):** Role-filtered Pending Tasks inbox, interactive charts, advanced Audit Explorer, offline conflict polish, and clean realistic demo seed data.
+   - **`v1.1` (Usable Release):** Close `403` lookup deadlocks via a lean non-financial context endpoint, `F5` session persistence + URL router, fix font/CSP/RTL/overflow bugs, build `App Shell` + `DataTable` + Admin UI + glove-friendly controls.
+   - **`v1.2` (Complete Flows):** Lock & apply `dual-office-design-contract`, connect chained end-to-end workflows, interactive trees, inline PDF/image preview, camera scanner with graceful fallback, full printable document suite, and enhanced PDF reports.
+   - **`v1.3` (Commercial Polish):** Role-filtered Pending Tasks inbox, interactive charts, advanced Audit Explorer, offline conflict polish, and clean realistic demo seed data.
 
 Ask the user to approve the 3-wave roadmap before locking it in `DECISIONS_LOG.md` and issuing the `v1.1` Executive Brief.

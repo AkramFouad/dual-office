@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .agents/hooks/guard-command.mjs"
+            "command": "node hooks/guard-command.mjs"
           }
         ]
       }

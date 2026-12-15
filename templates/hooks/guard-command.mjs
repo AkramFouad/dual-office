@@ -1,5 +1,4 @@
-// Generic PreToolUse command guard template from gemini-proof v2.1
-import { resolve } from 'node:path';
+// Antigravity PreToolUse and Gemini CLI BeforeTool command filter from dual-office v3.0
 
 async function readStdin() {
   if (process.stdin.isTTY) {
@@ -25,33 +24,22 @@ function deny(reason) {
 }
 
 async function main() {
-  let rawInput = '';
+  let command;
   try {
-    rawInput = await readStdin();
+    const payload = JSON.parse(await readStdin());
+    // Prefer the host envelope. Do not fall back to an unrelated field on malformed calls.
+    if ('toolCall' in payload || 'hookEventName' in payload) {
+      if (payload.toolCall?.name === 'run_command') command = payload.toolCall.args?.CommandLine;
+    } else if ('tool_name' in payload || 'hook_event_name' in payload) {
+      if (payload.tool_name === 'run_shell_command') command = payload.tool_input?.command;
+    } else {
+      command = payload.tool_input?.CommandLine ?? payload.tool_input?.command ?? payload.command;
+    }
   } catch {
-    allow();
-    return;
+    return deny('Invalid shell hook input.');
   }
-
-  let payload = {};
-  try {
-    payload = rawInput ? JSON.parse(rawInput) : {};
-  } catch {
-    allow();
-    return;
-  }
-
-  const command = String(
-    payload?.tool_input?.CommandLine ??
-      payload?.tool_input?.command ??
-      payload?.command ??
-      '',
-  ).trim();
-
-  if (!command) {
-    allow();
-    return;
-  }
+  if (typeof command !== 'string' || !command.trim()) return deny('Missing shell command.');
+  command = command.trim();
 
   const blockedPatterns = [
     { pattern: /\bdrop\s+database\b/i, reason: 'Blocked DROP DATABASE.' },
@@ -72,15 +60,11 @@ async function main() {
     }
   }
 
-  const readonlyDir = process.env.GEMINI_PROOF_READONLY_DIR;
-  if (readonlyDir) {
-    const normalizedTarget = resolve(readonlyDir).replace(/\\/g, '/').toLowerCase();
-    const normalizedCmd = command.replace(/\\/g, '/').toLowerCase();
-    const mutatingTokens = /\b(rm|del|erase|rmdir|mv|move|cp|copy|git\s+(commit|add|checkout|switch|reset|clean|apply|merge)|npm\s+install|pnpm\s+(add|remove|install)|mkdir|touch|set-content|add-content|out-file)\b|>>?|>/i;
-    if (normalizedCmd.includes(normalizedTarget) && mutatingTokens.test(command)) {
-      deny(`Blocked mutating command targeting read-only directory: ${readonlyDir}`);
-      return;
-    }
+  const readonlyDir = process.env.DUAL_OFFICE_READONLY_DIR || process.env.GEMINI_PROOF_READONLY_DIR;
+  // A shell string cannot reliably prove which path it will modify. Scope this
+  // conservative mode to the review session, using OS permissions for isolation.
+  if (readonlyDir && !/^git (?:status(?: --short| -sb)?|diff(?: --stat)?|log -[1-9]\d* --oneline)$/.test(command)) {
+    return deny('Advisory shell restricted to basic Git inspection.');
   }
 
   allow();

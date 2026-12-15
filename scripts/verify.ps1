@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    gemini-proof v2.1 Verification Suite (Parity, Anti-Hallucination, Manifest, Hook & Gate Tests, Installer Dry-Runs)
+    dual-office v3.0.0 Verification Suite (Parity, Pattern Scan, Manifest, Hook & Gate Tests, Isolated Install Tests)
 #>
 $ErrorActionPreference = "Stop"
 
@@ -10,9 +10,9 @@ $PacksDir = Join-Path $RepoRoot "packs"
 $TemplatesDir = Join-Path $RepoRoot "templates"
 $PluginRoot = Join-Path $RepoRoot "plugins\dual-office-governance"
 
-Write-Host "=== Running gemini-proof v2.1 Verification Suite ===" -ForegroundColor Cyan
+Write-Host "=== Running dual-office v3.0.0 Verification Suite ===" -ForegroundColor Cyan
 
-# 1. Anti-hallucination: zero hardcoded model names or project-specific leaks
+# 1. Project-specific pattern: selected hardcoded model and project names
 $ScanFiles = @(Get-ChildItem -Path $PluginRoot -Recurse -File) +
              @(Get-ChildItem -Path $CoreRefs -Recurse -File) +
              @(Get-ChildItem -Path $PacksDir -Recurse -File) +
@@ -23,7 +23,7 @@ if ($BadMatches) {
     Write-Error "Forbidden hardcoded model/project reference detected:`n$Details"
     exit 1
 }
-Write-Host "[PASS] 1. Zero hardcoded model version names or project-specific leaks." -ForegroundColor Green
+Write-Host "[PASS] 1. No matches for the configured model and project patterns." -ForegroundColor Green
 
 # 2. Single-Source-of-Truth Parity across all 3 distribution folders (6 core + 1 pack)
 $CanonicalFiles = Get-ChildItem -Path $CoreRefs -Filter "*.md" | Sort-Object Name
@@ -34,9 +34,9 @@ if ($CanonicalFiles.Count -ne 6 -or $CanonicalPacks.Count -ne 1) {
 }
 
 $Targets = @(
-    @{ Dir = (Join-Path $RepoRoot "antigravity\global\gemini-proof-references"); Prefix = "~/.gemini/gemini-proof-references/" },
-    @{ Dir = (Join-Path $RepoRoot "antigravity\project\references"); Prefix = "references/" },
-    @{ Dir = (Join-Path $RepoRoot "gemini\gemini-proof\references"); Prefix = "references/" }
+    @{ Dir = (Join-Path $RepoRoot "antigravity\global\dual-office-references"); Prefix = "~/.gemini/dual-office-references/" },
+    @{ Dir = (Join-Path $RepoRoot "project\references"); Prefix = "references/" },
+    @{ Dir = (Join-Path $RepoRoot "gemini\dual-office\references"); Prefix = "references/" }
 )
 
 foreach ($Target in $Targets) {
@@ -89,7 +89,7 @@ Write-Host "[PASS] 2. Single-Source-of-Truth parity verified across all 3 distri
 # 3. Plugin Manifest, Asset & Skill Frontmatter Integrity
 $ManifestPath = Join-Path $PluginRoot "plugin.json"
 $Manifest = Get-Content -Path $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($Manifest.name -ne "dual-office-governance" -or $Manifest.version -ne "2.5.0") {
+if ($Manifest.name -ne "dual-office-governance" -or $Manifest.version -ne "3.0.0") {
     Write-Error "Unexpected plugin manifest metadata: name=$($Manifest.name), version=$($Manifest.version)"
     exit 1
 }
@@ -199,82 +199,20 @@ finally {
 $PyExe = Get-Command python -ErrorAction SilentlyContinue
 if (-not $PyExe) { $PyExe = Get-Command python3 -ErrorAction SilentlyContinue }
 if ($PyExe) {
-    & $PyExe.Source -B -m py_compile (Join-Path $TemplatesDir "gates\gate-python.py")
+    & $PyExe.Source -B -c "import ast,sys,pathlib; ast.parse(pathlib.Path(sys.argv[1]).read_bytes())" (Join-Path $TemplatesDir "gates\gate-python.py")
     if ($LASTEXITCODE -ne 0) {
         Write-Error "Python syntax check failed for gate-python.py"
         exit 1
     }
 }
-Write-Host "[PASS] 4. Hard guardrail templates, syntax checks & live PreToolUse allow/deny tests passed." -ForegroundColor Green
+Write-Host "[PASS] 4. Shell filter templates, syntax checks & fixture-based shell allow/deny tests passed." -ForegroundColor Green
 
-# 5. End-to-End Dry-Run Installer Tests (Full, Re-install Backup, CoreOnly, PluginOnly)
-$TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("gemini-proof-verify-" + [System.Guid]::NewGuid().ToString("N"))
-$Installer = Join-Path $RepoRoot "install.ps1"
-
+# 5. Exercise actual gate processes, installer upgrades, recovery and the HTTP demo.
+Push-Location $RepoRoot
 try {
-    $TempFull = Join-Path $TempRoot "full"
-    $TempCore = Join-Path $TempRoot "core"
-    $TempPlugin = Join-Path $TempRoot "plugin"
-
-    & $Installer -TargetDir $TempFull | Out-Null
-    $InstalledGemini = Join-Path $TempFull "GEMINI.md"
-    $InstalledRefs = Join-Path $TempFull "gemini-proof-references"
-    $InstalledPlugin = Join-Path $TempFull "config\plugins\dual-office-governance"
-
-    $CoreFiles = Get-ChildItem -Path $InstalledRefs -Filter "*.md"
-    $InstalledPack = Join-Path $InstalledRefs "packs\blender-3d.md"
-    if (-not (Test-Path $InstalledGemini) -or $CoreFiles.Count -ne 6 -or -not (Test-Path $InstalledPack)) {
-        Write-Error "Full install failed: expected GEMINI.md + 6 core refs + packs/blender-3d.md."
-        exit 1
-    }
-    $LeftoverHome = @($InstalledGemini, $InstalledPack) + $CoreFiles.FullName | Select-String -SimpleMatch "~/.gemini/"
-    if ($LeftoverHome) {
-        Write-Error "Full install left unresolved ~/.gemini/ paths in installed files."
-        exit 1
-    }
-    $PluginDirs = Get-ChildItem -Path (Join-Path $TempFull "config\plugins") -Directory
-    if ($PluginDirs.Count -ne 1 -or $PluginDirs[0].Name -ne "dual-office-governance") {
-        Write-Error "Expected exactly 1 plugin directory in config/plugins, found $($PluginDirs.Count)."
-        exit 1
-    }
-    $InstalledManifest = Get-Content (Join-Path $InstalledPlugin "plugin.json") -Raw | ConvertFrom-Json
-    if ($InstalledManifest.version -ne "2.5.0") {
-        Write-Error "Installed plugin version mismatch: $($InstalledManifest.version)"
-        exit 1
-    }
-
-    Start-Sleep -Milliseconds 1100
-    & $Installer -TargetDir $TempFull | Out-Null
-    $GeminiBackups = Get-ChildItem -Path $TempFull -Filter "GEMINI.md.backup-*"
-    $PluginBackups = Get-ChildItem -Path (Join-Path $TempFull ".gemini-proof-backups") -Directory -Filter "dual-office-governance-*"
-    $PluginDirsAfter = Get-ChildItem -Path (Join-Path $TempFull "config\plugins") -Directory
-    if ($GeminiBackups.Count -lt 1 -or $PluginBackups.Count -lt 1) {
-        Write-Error "Re-install did not create expected backups."
-        exit 1
-    }
-    if ($PluginDirsAfter.Count -ne 1 -or $PluginDirsAfter[0].Name -ne "dual-office-governance") {
-        Write-Error "Re-install polluted config/plugins/ with extra directories!"
-        exit 1
-    }
-
-    & $Installer -TargetDir $TempCore -CoreOnly | Out-Null
-    if (-not (Test-Path (Join-Path $TempCore "GEMINI.md")) -or (Get-ChildItem (Join-Path $TempCore "gemini-proof-references") -Filter "*.md").Count -ne 6 -or -not (Test-Path (Join-Path $TempCore "gemini-proof-references\packs\blender-3d.md")) -or (Test-Path (Join-Path $TempCore "config\plugins"))) {
-        Write-Error "CoreOnly test failed."
-        exit 1
-    }
-
-    & $Installer -TargetDir $TempPlugin -PluginOnly | Out-Null
-    if ((Test-Path (Join-Path $TempPlugin "GEMINI.md")) -or -not (Test-Path (Join-Path $TempPlugin "config\plugins\dual-office-governance\plugin.json"))) {
-        Write-Error "PluginOnly test failed."
-        exit 1
-    }
-
-    Write-Host "[PASS] 5. End-to-end installer dry-runs (Full, Re-install Backup, CoreOnly, PluginOnly) passed." -ForegroundColor Green
+    & node --test tests/contracts.test.mjs tests/install.test.mjs tests/review.test.mjs
+    if ($LASTEXITCODE -ne 0) { throw "Behavioral tests failed." }
+} finally {
+    Pop-Location
 }
-finally {
-    if (Test-Path $TempRoot) {
-        Remove-Item -Path $TempRoot -Recurse -Force -ErrorAction SilentlyContinue
-    }
-}
-
-Write-Host "=== ALL VERIFICATION CHECKS PASSED ===" -ForegroundColor Cyan
+Write-Host "[PASS] 5. Behavioral tests and isolated installations passed." -ForegroundColor Green
