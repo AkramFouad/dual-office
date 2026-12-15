@@ -9,7 +9,11 @@ async function readStdin() {
   for await (const chunk of process.stdin) {
     chunks.push(typeof chunk === 'string' ? Buffer.from(chunk, 'utf8') : chunk);
   }
-  return Buffer.concat(chunks).toString('utf8');
+  const buf = Buffer.concat(chunks);
+  if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) {
+    return buf.subarray(2).toString('utf16le').replace(/^\uFEFF/, '').trim();
+  }
+  return buf.toString('utf8').replace(/^\uFEFF/, '').trim();
 }
 
 function allow() {

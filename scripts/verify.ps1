@@ -149,15 +149,34 @@ foreach ($Script in $NodeScripts) {
 }
 
 $GuardScript = Join-Path $TemplatesDir "hooks\guard-command.mjs"
-$SafeOut = ('{"tool_input":{"CommandLine":"git status"}}' | node $GuardScript | ConvertFrom-Json)
+$SafeRaw = ('{"tool_input":{"CommandLine":"git status"}}' | node $GuardScript)
+$SafeOut = $SafeRaw | ConvertFrom-Json
 if ($SafeOut.decision -ne "allow") {
-    Write-Error "guard-command.mjs failed allow check: $($SafeOut | ConvertTo-Json -Compress)"
+    Write-Error "guard-command.mjs failed allow check. Output: $SafeRaw"
     exit 1
 }
-$DangerOut = ('{"tool_input":{"CommandLine":"DROP DATABASE prod;"}}' | node $GuardScript | ConvertFrom-Json)
+$DangerRaw = ('{"tool_input":{"CommandLine":"DROP DATABASE prod;"}}' | node $GuardScript)
+$DangerOut = $DangerRaw | ConvertFrom-Json
 if ($DangerOut.decision -ne "deny") {
-    Write-Error "guard-command.mjs failed deny check on DROP DATABASE."
+    Write-Error "guard-command.mjs failed deny check on DROP DATABASE. Output: $DangerRaw"
     exit 1
+}
+
+# UTF-8 BOM regression test (PowerShell with UTF-8 OutputEncoding prepends EF BB BF)
+$PrevOutputEncoding = [Console]::OutputEncoding
+$PrevPipeEncoding = $OutputEncoding
+try {
+    $OutputEncoding = [System.Text.Encoding]::UTF8
+    $BomDangerRaw = ('{"tool_input":{"CommandLine":"DROP DATABASE prod;"}}' | node $GuardScript)
+    $BomDangerOut = $BomDangerRaw | ConvertFrom-Json
+    if ($BomDangerOut.decision -ne "deny") {
+        Write-Error "guard-command.mjs failed UTF-8 BOM deny check. Output: $BomDangerRaw"
+        exit 1
+    }
+}
+finally {
+    [Console]::OutputEncoding = $PrevOutputEncoding
+    $OutputEncoding = $PrevPipeEncoding
 }
 
 $PrevReadonly = $env:GEMINI_PROOF_READONLY_DIR
