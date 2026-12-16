@@ -12,7 +12,7 @@ export const hosts = {
 export function hookConfig(host, path) {
   // Keep user-controlled paths out of command expansion in POSIX and Windows shells.
   const normalized = path.replaceAll('\\','/');
-  if (/[^\p{L}\p{N} _./:@+()#!{}-]/u.test(normalized)) {
+  if (/[^\p{L}\p{N} _./:@+()#!{}~-]/u.test(normalized)) {
     throw Error('Choose a simple checkout path for shell hooks. Spaces are supported.');
   }
   const command = 'node "' + normalized + '" ' + host;

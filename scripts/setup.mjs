@@ -63,7 +63,7 @@ function main() {
   }
   if (!flags.target?.trim() || !Object.hasOwn(hosts,flags.host) || (flags.undo && (flags.hooks || flags['skip-instructions'])))
     throw Error('Specify --target and --host. See --help.');
-  const project = realpathSync(resolve(flags.target));
+  const project = realpathSync.native(resolve(flags.target));
   if (!lstatSync(project).isDirectory() || dirname(project) === project || project === resolve(root))
     throw Error('Select an existing project folder distinct from the distribution.');
   function safe(name) {

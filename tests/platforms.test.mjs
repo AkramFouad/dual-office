@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {hookConfig} from '../adapters/hosts.mjs';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs';
@@ -150,4 +151,13 @@ test('handoff keeps reviewer expectations separate and rejects missing, stale or
   assert.deepEqual(run(good,{...plan,criteria:[]}),[2,'HOLD']);
   assert.deepEqual(run(good,{...plan,criteria:[...plan.criteria,plan.criteria[0]]}),[2,'HOLD']);
   assert.deepEqual(run(null),[2,'HOLD']);
+});
+
+test('Windows short paths work without allowing shell interpolation',()=>{
+  const path='C:/Users/RUNNER~1/AppData/Local/Temp/test project/guard.mjs';
+  const command=hookConfig('codex',path).hooks.PreToolUse[0].hooks[0].command;
+  assert.equal(command,'node "' + path + '" codex');
+  for(const segment of ['%TEMP%', '$HOME', 'a"b', 'a\nb', '`pwd`']) {
+    assert.throws(()=>hookConfig('codex',path.replace('RUNNER~1',segment)));
+  }
 });
