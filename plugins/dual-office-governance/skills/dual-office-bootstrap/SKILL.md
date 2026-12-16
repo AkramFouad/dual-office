@@ -2,16 +2,18 @@
 name: dual-office-bootstrap
 description: >-
   Initialize the Dual-Office for any new software project by scaffolding an
-  Executive workspace (AGENTS.md, unified gate, PreToolUse command guard, docs/handoffs) and an
+  Executive workspace (AGENTS.md, unified gate, optional shell filter, docs/handoffs) and an
   independent strictly Read-Only Advisory & QA Office (AGENTS.md, CHARTER.md, DECISIONS_LOG.md,
   reviews/, research/). Use when starting a new project with separate Executive and Advisory offices.
 ---
 
 # Dual-Office Bootstrap (`Executive + Advisory/QA Office`)
 
+Use the host's project instruction file wherever this guide says `AGENTS.md`. Preserve existing rules. Obtain owner permission before modifying Git state, publishing, installing dependencies or delegating. If templates are absent, consult the Dual-Office distribution.
+
 > **Existing / Already-Released Repository?** If the target folder already has substantial code, applied migrations, or live users, **stop here and use `dual-office-adopt-existing` instead** — it merges guardrails non-destructively, establishes a backwards-compatibility baseline audit, and uses a Ratchet Gate.
 
-Sets up the two-workspace governance model that separates **building** (`<project>/`) from **auditing & architectural control** (`<project>-advisory-office/`) so blind spots, scope creep, and self-grading are eliminated from Day 1.
+Sets up the two-workspace governance model that separates **building** (`<project>/`) from **auditing & architectural control** (`<project>-advisory-office/`) so blind spots, scope creep, and self-grading are checked at each handoff.
 
 ## Step 1: Gather Project Foundations (Ask Once If Missing)
 Before scaffolding, confirm these 5 facts (or infer sensible defaults if the workspace already contains docs/manifests):
@@ -33,8 +35,7 @@ Create only lean, high-signal governance files:
 2. **`CHARTER.md`:**
    - Dual-office separation, 5 governing rules (Read-Only, Real Code Evidence, Agile 1–2 Page Reports, No Mock-Only Passes for critical invariants, Scope Freeze).
    - 3 specialized review lenses (`DB & Domain Auditor`, `Security & Architecture Auditor`, `QA & Real-Test / UX Reviewer`).
-   - Quota-resilience rule: avoid 3 heavy parallel subagents in standard chats; use `flash` for read-only research or `/teamwork [skip-interview]` for heavy code gates, and NO `/teamwork` for live browser audits.
-   - Optional read-only cross-model second opinion via `codex exec -s read-only -C <project> --ephemeral`.
+   - Match work to available tools and budget. Require owner approval before any external review, delegation or sharing.
 
 3. **`DECISIONS_LOG.md`:**
    - Seed initial ADRs (`ADR-001` Product Identity & Scope Freeze, `ADR-002` Tech Stack & Invariants, `ADR-003` Dual-Office Governance & Gate Protocol).
@@ -49,40 +50,19 @@ Create lean, deterministic guardrails inside `<project>/`:
    - Unified verification command (`pnpm gate` / `make gate` / `./scripts/gate.*`).
    - The project's 5 Non-Negotiable Invariants.
    - Strict Scope & Migration discipline: build ONLY the active phase; explicit versioned SQL migrations only (forbid auto-push shortcuts); NEVER weaken or delete prior tests.
-   - Phase closure condition: unified `gate` passes against real backing services + clean Git commit + `docs/handoffs/phase-N-handoff.md` + **Mandatory Next-Step Routing Card** giving the user a ready-to-copy Advisory Gate prompt and specifying whether to open a new Advisory conversation (`/teamwork [skip-interview]` vs standard live browser) or return to the same Advisory conversation for `HOLD` fixes.
+   - Phase closure condition: unified `gate` passes against real backing services + clean Git commit + `docs/handoffs/phase-N-handoff.md` + **Mandatory Next-Step Routing Card** giving the user a ready-to-copy Advisory Gate prompt and specifying whether to open a new Advisory conversation or return to the same Advisory conversation for `HOLD` fixes.
 
 2. **Deterministic Unified Gate (`package.json` / `scripts/gate`):**
-   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit (starter templates available in `dual-office/templates/gates/`).
+   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit (starter templates available in `.dual-office/templates/gates/`).
 
-3. **`PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**
-   - Merge the host-specific configuration from `templates/hooks/README.md`. Confirm the hook runs before relying on it. Its shell text patterns only cover selected commands. Configure secrets, approval prompts and workspace isolation through host policy.
-
-4. **Directories:** `reviews/` and `research/` (create `.gitkeep` or initial `phase-0-prep.md` if ready).
-
-## Step 3: Scaffold the Executive Workspace (`<project>/`)
-Create lean, deterministic guardrails inside `<project>/`:
-
-1. **`AGENTS.md` (~45 lines max — keep context lean):**
-   - Authoritative docs (`docs/ARCHITECTURE.md`, schema doc, workflows/security doc).
-   - Unified verification command (`pnpm gate` / `make gate` / `./scripts/gate.*`).
-   - The project's 5 Non-Negotiable Invariants.
-   - Strict Scope & Migration discipline: build ONLY the active phase; explicit versioned SQL migrations only (forbid auto-push shortcuts); NEVER weaken or delete prior tests.
-   - Phase closure condition: unified `gate` passes against real backing services + clean Git commit + `docs/handoffs/phase-N-handoff.md` + **Mandatory Next-Step Routing Card** giving the user a ready-to-copy Advisory Gate prompt and specifying whether to open a new Advisory conversation (`/teamwork [skip-interview]` vs standard live browser) or return to the same Advisory conversation for `HOLD` fixes.
-
-2. **Deterministic Unified Gate (`package.json` / `scripts/gate`):**
-   - Chain static checks -> security/route scanners -> migration verification -> real DB/service integration tests -> production build/asset audit (starter templates available in `dual-office/templates/gates/`).
-
-3. **`PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**
-   - Register a Node/cross-platform `PreToolUse` command hook on shell commands (`run_command`, starter templates in `dual-office/templates/hooks/`) returning JSON `{ decision }`:
-     - **`deny`:** Destructive/bypass commands (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`, schema push shortcuts like `drizzle-kit push`, `prisma db push --force-reset`, `git push --force`, `git reset --hard`, reading/printing secrets).
-     - **`ask` (`force_ask`):** High-impact external commands (`git push`, destructive container volume wipe `docker compose down -v`, external CLI delegation).
-     - **`allow`:** Safe dev/test commands (`pnpm gate`, `git status`, `git diff`, migrations check, unit/integration tests).
+3. **Optional shell filter**
+   - Use the selected host profile only with approval. Verify its filter with fixtures before use. Require real host permissions for isolation.
 
 4. **Directories & Two-Way Handoff:**
    - Create `docs/handoffs/`.
 
 ## Step 4: Verify & Deliver Kickoff Messages
-1. Verify all scaffolded files exist, `guard-command.mjs` passes a dry-run smoke test (`allow` on safe check, `deny` on destructive test input), and Advisory `AGENTS.md` cleanly locks read-only boundaries.
+1. Verify the installed paths, host read-only permissions and any optional shell filter using harmless input fixtures. Mark unavailable checks as unverified.
 2. Output two ready-to-copy messages for the user:
    - **Message A (Executive Conversation — Phase 0 Kickoff):** Starts Phase 0 foundation in `<project>/`.
    - **Message B (Advisory Conversation — Standby):** Initializes `<project>-advisory-office/` ready to receive Phase 0 docs or code gate.

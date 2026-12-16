@@ -1,5 +1,12 @@
 # Dual-Office changelog
 
+## v3.1.0
+
+- Added project-local setup, preview and undo for six clients and a generic workflow. Keep owner instructions with `--skip-instructions`.
+- Shared six skills across clients and added opt-in shell filters for each supported client protocol.
+- Added [revision-specific review](examples/handoff) and a [small Codex pilot](benchmarks/README.md) with both baseline and guided results.
+- Retained the separate Antigravity installation and recovery commands.
+
 ## v3.0.1
 
 - Unified the installation guides, project instructions and skill references.

@@ -1,0 +1,5 @@
+[
+  {"revision": "r43", "criterion": "manager export status", "actual": 200},
+  {"revision": "r42", "criterion": "viewer export status", "actual": 403},
+  {"revision": "r43", "criterion": "overflow at 1280px", "actual": 0}
+]

@@ -8,6 +8,8 @@ description: >-
 
 # Dual-Office Adoption for Existing & Released Projects (Brownfield Protocol)
 
+Use the host's project instruction file wherever this guide says `AGENTS.md`. Preserve existing rules. Obtain owner permission before modifying Git state, publishing, installing dependencies or delegating. If templates are absent, consult the Dual-Office distribution.
+
 Onboarding an existing codebase onto the Dual-Office (`Executive + Read-Only Advisory/QA`) requires protecting what already works in production while establishing strict gates for all new and resumed work.
 
 ## Golden Brownfield Safety Rules (Non-Negotiable)
@@ -44,11 +46,11 @@ Create a sibling directory `<project>-advisory-office/` with:
 ## Step 3: Install Non-Invasive Executive Guardrails (`<project>/`)
 On a clean setup branch (`chore/dual-office-adoption`, or after backing up WIP):
 1. **Merge into `AGENTS.md` (~45 lines max):** Preserve existing project rules; add the verified run/test commands, the compatibility contract, the Ratchet rule (no weakening existing tests), and clean feature/phase closure rules (`pnpm gate` / `./scripts/gate` + commit + `docs/handoffs/<slug>-handoff.md` + **Mandatory Next-Step Routing Card** telling the user which Advisory thread to use and whether any manual user action is required first).
-2. **Configure a Ratchet `gate` (starter templates in `dual-office/templates/gates/`):**
+2. **Configure a Ratchet `gate` (starter templates in `.dual-office/templates/gates/`):**
    - Run existing typecheck, build, and full existing test suite (must stay green).
    - Run targeted lint/security/migration checks scoped to invariants and changed/new paths so legacy debt doesn't falsely block safe delivery.
-3. **Install `PreToolUse` Safety Hook (`.agents/hooks.json` + `.agents/hooks/guard-command.mjs`):**
-   - Merge the matching shell filter from `templates/hooks/README.md` and test it with safe fixtures. Keep credential controls, external action approvals and read-only boundaries in the host.
+3. **Optional shell filter**
+   - Use the selected host profile only with approval. Verify its filter with fixtures before use. Require real host permissions for isolation.
 4. **Create `docs/handoffs/`** for structured two-way handoffs back to the Advisory Office.
 
 ---
@@ -79,6 +81,6 @@ On a clean setup branch (`chore/dual-office-adoption`, or after backing up WIP):
 استخدم مهارة `dual-office-adopt-existing` لربط هذا المشروع القائم بمنهجية المكتبَين (`Dual-Office`) بأمان تام دون كسر أي ميزة أو بيانات قائمة:
 1. افحص المستودع قرائياً أولاً (`git status`, `git log`, البنية، الهجرات، الاختبارات، التشغيل الحالي).
 2. أنشئ المكتب الاستشاري المستقل (`<project>-advisory-office`) مع `reviews/baseline-audit.md` و`ADR-001` لتثبيت خط الأساس والتوافق العكسي.
-3. أضف حواجز المكتب التنفيذي (`AGENTS.md` مدمج دون مسح القواعد القائمة + `Ratchet gate` + خطاف `PreToolUse` + `docs/handoffs/`) على فرع نظيف.
+3. أضف حواجز المكتب التنفيذي (`AGENTS.md` مدمج دون مسح القواعد القائمة + `Ratchet gate` + فلتر اختياري للأوامر + `docs/handoffs/`) على فرع نظيف.
 4. هدفي الآن بعد التجهيز هو: [إضافة ميزة جديدة / استكمال عمل متوقف / إصلاح ومراجعة / تحديث الواجهة وتجربة المستخدم].
 ```

@@ -1,6 +1,6 @@
 # Toolbox & GitHub-First Protocol
 
-> Part of **dual-office v3.0** by AKRAM-FOUAD
+> Part of **dual-office v3.1.0** by AKRAM-FOUAD
 
 Choose tools to eliminate guessing and produce observable proof. Always check availability before relying on a tool (`git --version`, `gh --version`, `node -v`, `python3 --version`, `blender --version`). Ask before installing system-wide tools outside the project folder, stating what will be installed and from where.
 
@@ -20,7 +20,7 @@ Choose tools to eliminate guessing and produce observable proof. Always check av
 
 ### Code Quality & Isolation
 
-- **Unified Deterministic Gate (`gate`):** Combine `typecheck` -> `lint` -> `security/route checks` -> `migration drift check` -> `unit + unmocked integration tests` -> `build/asset verification` into one non-negotiable command before committing or handing off (starter runners in `templates/gates/` + `PreToolUse` hook in `templates/hooks/`).
+- **Unified Deterministic Gate (`gate`):** Combine `typecheck` -> `lint` -> `security/route checks` -> `migration drift check` -> `unit + unmocked integration tests` -> `build/asset verification` into one non-negotiable command before committing or handing off (starter runners in `templates/gates/` + optional shell hook in `templates/hooks/`).
 - **ESLint, Prettier, TypeScript (`tsc --noEmit`), Ruff:** Immediate lint, format, and type safety.
 - **pytest, Vitest, Jest:** Reproducible unit and regression tests.
 - **Docker:** Clean, isolated, repeatable execution environments with real DB/cache/object-store services.

@@ -48,3 +48,10 @@ sync_target "$REPO_ROOT/project/references" "references/"
 sync_target "$REPO_ROOT/gemini/dual-office/references" "references/"
 
 echo "[OK] Synced canonical references and optional packs into 3 distribution targets."
+
+PLUGIN_DIR="$REPO_ROOT/plugins/dual-office-governance/skills"
+for skill in "$REPO_ROOT"/skills/dual-office-*; do
+  dest="$PLUGIN_DIR/$(basename "$skill")"
+  mkdir -p "$dest"
+  cp "$skill/SKILL.md" "$dest/SKILL.md"
+done

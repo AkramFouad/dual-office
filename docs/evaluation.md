@@ -1,6 +1,6 @@
 # Evaluate the workflow in your environment
 
-This is an experiment plan. No model performance results are claimed.
+The [four-session pilot](../benchmarks/README.md) tests two text decisions. Use the protocol below for a broader engineering evaluation.
 
 Compare four conditions on identical disposable checkouts. Use the same task, model, available tools, time budget and hidden acceptance checks. Rotate order across at least three runs per task. Use a fresh context for each run.
 

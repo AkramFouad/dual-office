@@ -9,13 +9,13 @@ description: >-
 
 # Live End-to-End Product, UX & Customer-Readiness Audit
 
-Technical phase gates verify backend invariants, but real users judge the product through the browser. This skill closes the backend vs. interface gap using live browser testing (`browser` subagent) strictly in read-only mode toward the codebase.
+Exercise the running product from a user's perspective. Keep the source read-only and use disposable accounts and data.
 
-## Execution Rules
-1. **Run WITHOUT `/teamwork`:** Use a single clean Advisory conversation so the `browser` subagent retains tabs/screenshots cleanly and avoids `HTTP 429` quota exhaustion.
-2. Use an available browser tool with owner authorization. Test state changes only in an isolated fixture with disposable data.
-3. **Never probe URLs with `curl`/shell scripts first:** Let the `browser` subagent navigate and test the live UI directly. (If running outside Antigravity without the built-in `browser` subagent, fall back to the standalone Playwright runner `dual-office/templates/audit/ux-smoke.mjs` across `1280px` / `768px` / `375px`.)
-4. **Combine Browser Evidence + Code Citations:** Pair screenshots and console/network observations with exact `file:line` root causes in `apps/web` / `apps/api`.
+## Execution rules
+1. Use an authorized browser or the supplied Playwright smoke script. A screenshot alone cannot certify an interactive workflow.
+2. Keep screenshots and redacted logs outside the reviewed tree. Verify viewports, identities and revisions.
+3. Record unavailable browsers, roles or critical flows as NOT VERIFIED. Hold approval for missing required evidence.
+4. Correlate findings with verified source locations where available.
 
 ## Step 1: Multi-Role, Multi-Viewport Live Walkthrough
 Split the walkthrough into focused browser passes (e.g., Pass 1: Admin & Engineering, Pass 2: Operations/Supply/Mobile, Pass 3: QA/Approvals/Exports):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Python gate runner template from dual-office v3.0."""
+"""Deterministic Python gate runner template from Dual-Office v3.1.0."""
 
 import shutil
 import subprocess

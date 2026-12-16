@@ -2,14 +2,21 @@
 
 The [workflow](../.github/workflows/verify.yml) runs on Windows and Ubuntu with Node.js 22 and Python 3.12. Inspect [runs by revision](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml) before relying on a particular release.
 
-| Component | Executable check | Boundary |
+## Coverage by client
+
+[Platform tests](../tests/platforms.test.mjs) create a temporary project for each profile, compare all six installed skills, exercise optional commands with simulated inputs, and undo the installation. They use no provider accounts. Shell contracts check allow or abstain, deny and malformed input. Client discovery, hook invocation and model performance are separate questions.
+
+| Profile | Local or CI evidence beyond setup | Still unverified |
 |---|---|---|
-| Rules, packs and plugin | Distribution parity, files, metadata and installation in temporary targets | Client discovery and model behavior need live trials |
-| Antigravity and Gemini CLI | [Payloads and command paths](../tests/contracts.test.mjs), malformed input, Windows BOMs | Simulated host inputs, no signed-in session |
-| Review | [HTTP demo and incomplete observations](../tests/review.test.mjs) | Only supplied criteria count |
-| Node, Python and generic gates | Missing prerequisites, empty configuration and Node pass/fail | Adapt commands to the target repository |
-| Browser | [Healthy, broken and unreachable RTL fixtures](../tests/browser.mjs) | Screenshot and smoke checks do not prove an entire user journey |
-| Other IDEs, Codex, Cursor, Gemini app, macOS | Instructions or portable scripts available | Live compatibility unverified |
+| Codex | Bash protocol fixtures. [Four live text sessions](../benchmarks/README.md) with CLI 0.177.3 on Windows | Automatic skill invocation and live hook enforcement |
+| Claude Code | Bash protocol fixtures including preservation of native prompts | Live client and model |
+| Cursor | `beforeShellExecution` protocol fixtures | Live client and model |
+| OpenCode | Direct plugin callback tests. CLI 1.18.26 `opencode debug skill` listed the six skills on Windows | A live model session invoking the plugin |
+| Gemini CLI | `BeforeTool` fixtures. Isolated CLI 0.35.1 skill listing stopped at authentication | Client discovery and live enforcement |
+| Antigravity | `PreToolUse` fixtures and separate strict plugin validation job | Live client behavior and project skill discovery |
+| Generic | Local files and [JSON handoff](../examples/handoff/) | Manual use only |
+
+Additional checks cover [Windows BOMs and command paths](../tests/contracts.test.mjs), [installation recovery](../tests/install.test.mjs), [HTTP review](../tests/review.test.mjs), gate prerequisites, and [healthy, broken and unreachable RTL fixtures](../tests/browser.mjs). macOS is outside the CI matrix. No result here demonstrates equal model quality or full user-journey coverage.
 
 ## Core checks
 

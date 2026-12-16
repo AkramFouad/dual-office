@@ -1,4 +1,6 @@
-// Antigravity PreToolUse and Gemini CLI BeforeTool command filter from dual-office v3.0
+// Self-contained shell filter. Importing it as a library never reads stdin.
+import { existsSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 async function readStdin() {
   if (process.stdin.isTTY) {
@@ -15,32 +17,10 @@ async function readStdin() {
   return buf.toString('utf8').replace(/^\uFEFF/, '').trim();
 }
 
-function allow() {
-  process.stdout.write(JSON.stringify({ decision: 'allow' }) + '\n');
-}
-
-function deny(reason) {
-  process.stdout.write(JSON.stringify({ decision: 'deny', reason }) + '\n');
-}
-
-async function main() {
-  let command;
-  try {
-    const payload = JSON.parse(await readStdin());
-    // Prefer the host envelope. Do not fall back to an unrelated field on malformed calls.
-    if ('toolCall' in payload || 'hookEventName' in payload) {
-      if (payload.toolCall?.name === 'run_command') command = payload.toolCall.args?.CommandLine;
-    } else if ('tool_name' in payload || 'hook_event_name' in payload) {
-      if (payload.tool_name === 'run_shell_command') command = payload.tool_input?.command;
-    } else {
-      command = payload.tool_input?.CommandLine ?? payload.tool_input?.command ?? payload.command;
-    }
-  } catch {
-    return deny('Invalid shell hook input.');
-  }
-  if (typeof command !== 'string' || !command.trim()) return deny('Missing shell command.');
-  command = command.trim();
-
+// A reason means deny. A null result leaves normal host permissions in charge.
+export function blockedReason(value) {
+  if (typeof value !== 'string' || !value.trim()) return 'Missing shell command.';
+  const command = value.trim();
   const blockedPatterns = [
     { pattern: /\bdrop\s+database\b/i, reason: 'Blocked DROP DATABASE.' },
     { pattern: /\bdrop\s+schema\b/i, reason: 'Blocked DROP SCHEMA.' },
@@ -55,8 +35,7 @@ async function main() {
 
   for (const rule of blockedPatterns) {
     if (rule.pattern.test(command)) {
-      deny(rule.reason);
-      return;
+      return rule.reason;
     }
   }
 
@@ -64,10 +43,53 @@ async function main() {
   // A shell string cannot reliably prove which path it will modify. Scope this
   // conservative mode to the review session, using OS permissions for isolation.
   if (readonlyDir && !/^git (?:status(?: --short| -sb)?|diff(?: --stat)?|log -[1-9]\d* --oneline)$/.test(command)) {
-    return deny('Advisory shell restricted to basic Git inspection.');
+    return 'Advisory shell restricted to basic Git inspection.';
   }
 
-  allow();
+  return null;
 }
 
-await main();
+function detect(input) {
+  if (input?.toolCall || input?.hookEventName) return 'antigravity';
+  if (input?.tool_name === 'Bash') return 'codex';
+  if (input?.tool_name || input?.hook_event_name) return 'gemini-cli';
+  return 'legacy';
+}
+
+function extract(host, data) {
+  switch (host) {
+    case 'codex':
+    case 'claude-code':
+      if (data.hook_event_name === 'PreToolUse' && data.tool_name === 'Bash') return data.tool_input?.command;
+      break;
+    case 'gemini-cli':
+      if (data.tool_name === 'run_shell_command' && (!data.hook_event_name || data.hook_event_name === 'BeforeTool')) return data.tool_input?.command;
+      break;
+    case 'antigravity':
+      if (data.toolCall?.name === 'run_command' && (!data.hookEventName || data.hookEventName === 'PreToolUse')) return data.toolCall.args?.CommandLine;
+      break;
+    case 'cursor':
+      return data.command;
+    case 'legacy':
+      if (!('toolCall' in data || 'tool_name' in data || 'hook_event_name' in data || 'hookEventName' in data))
+        return data.tool_input?.CommandLine ?? data.tool_input?.command ?? data.command;
+  }
+}
+
+export function handle(input, host = detect(input)) {
+  const reason = blockedReason(input && typeof input === 'object' ? extract(host, input) : undefined);
+  if (host === 'codex' || host === 'claude-code') {
+    // "allow" can suppress approval prompts. Abstain when no rule matched.
+    return reason ? {hookSpecificOutput: {
+      hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason,
+    }} : {};
+  }
+  if (host === 'cursor') return reason ? {permission: 'deny', user_message: reason, agent_message: reason} : {permission: 'allow'};
+  return reason ? {decision: 'deny', reason} : {decision: 'allow'};
+}
+
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  let input;
+  try { input = JSON.parse(await readStdin()); } catch { input = null; }
+  process.stdout.write(JSON.stringify(handle(input, process.argv[2])) + '\n');
+}

@@ -1,0 +1,8 @@
+{
+  "revision": "r43",
+  "criteria": [
+    {"criterion": "manager export status", "expected": 200},
+    {"criterion": "viewer export status", "expected": 403},
+    {"criterion": "overflow at 375px", "expected": 0}
+  ]
+}

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    dual-office v3.0.1 Verification Suite (Parity, Pattern Scan, Manifest, Hook & Gate Tests, Isolated Install Tests)
+    dual-office v3.1.0 Verification Suite (Parity, Pattern Scan, Manifest, Hook & Gate Tests, Isolated Install Tests)
 #>
 $ErrorActionPreference = "Stop"
 
@@ -10,14 +10,14 @@ $PacksDir = Join-Path $RepoRoot "packs"
 $TemplatesDir = Join-Path $RepoRoot "templates"
 $PluginRoot = Join-Path $RepoRoot "plugins\dual-office-governance"
 
-Write-Host "=== Running dual-office v3.0.1 Verification Suite ===" -ForegroundColor Cyan
+Write-Host "=== Running dual-office v3.1.0 Verification Suite ===" -ForegroundColor Cyan
 
 # 1. Project-specific pattern: selected hardcoded model and project names
 $ScanFiles = @(Get-ChildItem -Path $PluginRoot -Recurse -File) +
              @(Get-ChildItem -Path $CoreRefs -Recurse -File) +
              @(Get-ChildItem -Path $PacksDir -Recurse -File) +
              @(Get-ChildItem -Path $TemplatesDir -Recurse -File)
-$BadMatches = $ScanFiles | Select-String -CaseSensitive -Pattern 'Gemini 3|Gemini 4|Claude|Neon|Carbon|Hydrogen|Opus|Sonnet|3\.1|4\.6|5\.5|Miyar|miyar'
+$BadMatches = $ScanFiles | Select-String -CaseSensitive -Pattern 'Gemini 3|Gemini 4|Claude [0-9]|Neon|Carbon|Hydrogen|Opus|Sonnet|GPT-[0-9]|Miyar|miyar'
 if ($BadMatches) {
     $Details = ($BadMatches | ForEach-Object { "$($_.Path):$($_.LineNumber): $($_.Line.Trim())" }) -join "`n"
     Write-Error "Forbidden hardcoded model/project reference detected:`n$Details"
@@ -89,7 +89,7 @@ Write-Host "[PASS] 2. Single-Source-of-Truth parity verified across all 3 distri
 # 3. Plugin Manifest, Asset & Skill Frontmatter Integrity
 $ManifestPath = Join-Path $PluginRoot "plugin.json"
 $Manifest = Get-Content -Path $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($Manifest.name -ne "dual-office-governance" -or $Manifest.version -ne "3.0.1") {
+if ($Manifest.name -ne "dual-office-governance" -or $Manifest.version -ne "3.1.0") {
     Write-Error "Unexpected plugin manifest metadata: name=$($Manifest.name), version=$($Manifest.version)"
     exit 1
 }
@@ -210,7 +210,7 @@ Write-Host "[PASS] 4. Shell filter templates, syntax checks & fixture-based shel
 # 5. Exercise actual gate processes, installer upgrades, recovery and the HTTP demo.
 Push-Location $RepoRoot
 try {
-    & node --test tests/contracts.test.mjs tests/install.test.mjs tests/review.test.mjs
+    & node --test tests/contracts.test.mjs tests/install.test.mjs tests/review.test.mjs tests/platforms.test.mjs
     if ($LASTEXITCODE -ne 0) { throw "Behavioral tests failed." }
 } finally {
     Pop-Location

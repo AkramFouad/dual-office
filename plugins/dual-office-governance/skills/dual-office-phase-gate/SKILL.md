@@ -11,6 +11,9 @@ description: >-
 
 Verify delivered work exclusively from actual code, SQL migrations, `git diff`, and real integration test implementations while keeping the Executive workspace **STRICT READ-ONLY**.
 
+## Decision contract
+Use only evidence from the requested revision, identity and environment. A check on another revision, role or viewport is NOT VERIFIED. Report expected and observed results separately. HOLD on missing required evidence or any failed criterion. APPROVED is scoped to the checks and never authorizes deployment. For a text-only exercise with no tools, assess only the supplied observations, name the target of the next handoff and perform no file operations.
+
 ## Strict Rules
 - NEVER create, edit, delete, stage, commit, or run state-mutating commands inside the Executive repository (`<project>`).
 - Write reports, ADRs, and research ONLY inside `<project>-advisory-office`.
@@ -25,8 +28,7 @@ Run read-only Git checks on `<project>`:
 3. `git diff <prev_commit>..<head_commit> -- <test_dirs>` — **Anti-Cheat Audit:** inspect every change to existing phase tests. Flag as `P0`/`P1` if assertions were weakened, deleted, skipped, or mocked away instead of legitimately expanded.
 
 ### Step 2: 3-Lens Inspection (Scale Execution to Quota)
-- If running under `/teamwork`, assign the 3 read-only lenses cleanly.
-- If running in a standard conversation without `/teamwork`, perform the 3 lenses **directly or sequentially via `flash` research subagents** (NEVER spawn 3 simultaneous heavy subagents, preventing `HTTP 429`):
+Review all applicable areas sequentially. Delegate only with permission and a bounded budget. Skip irrelevant areas explicitly.
 
 1. **Lens 1 — DB & Domain Auditor:**
    - Check SQL migrations + ORM schemas for 100% parity, zero floats on business/financial/tolerance quantities, composite tenant FKs, state machine illegal transitions, `SELECT ... FOR UPDATE` lock ordering (no deadlocks/TOCTOU), and append-only triggers covering `UPDATE`, `DELETE`, **AND `TRUNCATE`**.
@@ -35,11 +37,8 @@ Run read-only Git checks on `<project>`:
 3. **Lens 3 — QA & Real-Test Authenticity Reviewer:**
    - Read integration tests directly: verify real PostgreSQL/DB concurrency tests (`Promise.all` races, `23505`/`409` conflict mapping, `42501` trigger rejections), hostile/malformed inputs, error-boundary consistency (`400/403/404/409` vs uncaught `500`), UI `Idempotency-Key` stability across retries, and responsive `RTL/LTR` / `Zero CDN` hygiene.
 
-### Step 3: Optional Cross-Model Second Opinion (`Codex Read-Only`)
-- If the owner authorized external review and source sharing, and `codex` CLI is available and healthy, run:
-  `codex exec -s read-only -C <project> --ephemeral --output-last-message <advisory>/research/codex-phase-N.txt "<concise audit prompt on git diff prev..head>"`
-- Independently verify every item `Codex` reports against actual source lines before including it.
-- If `codex exec` fails (e.g., config or quota error), log the reason transparently in 1 line and proceed — never touch user global CLI configs.
+### Step 3: Optional second opinion
+If the owner permits sharing, send only the approved evidence to a separate review session. Verify findings against the submitted revision. Do not change host settings or spend extra credits. A second model is optional.
 
 ### Step 4: Write Report & Copy-Paste Executive Directive
 Write `<advisory>/reviews/phase-N-gate.md` (1–2 concise pages, zero bloat):
@@ -49,7 +48,7 @@ Write `<advisory>/reviews/phase-N-gate.md` (1–2 concise pages, zero bloat):
 4. **Copy-Paste Executive Directive:**
    - On **`HOLD`**: numbered surgical fix instructions (specifying explicitly whether SQL migrations must remain untouched) + required regression tests + `gate` re-run.
    - On **`APPROVED`**: Phase N formal closure + precise Phase N+1 scope, invariants, deferred `P2` items to fold in, and closure criteria.
-5. **Mandatory Next-Step Routing Card:** End the chat response (and report footer) with the explicit routing card from `dual-office-model-orchestration` (`Target`, `Same vs New Conversation`, `Model & whether to use /teamwork`, and the ready-to-copy message box).
+5. **Mandatory Next-Step Routing Card:** End the chat response (and report footer) with the explicit routing card from `dual-office-model-orchestration` (`Target`, `Same vs New Conversation`, `Required capabilities and permissions`, and the ready-to-copy message box).
 6. Confirm `git -C <project> status -sb` is completely untouched before replying.
 
 ## Mode B: `HOLD` Re-Verification (Same Advisory Conversation)

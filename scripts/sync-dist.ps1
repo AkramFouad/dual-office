@@ -54,4 +54,10 @@ foreach ($Target in $Targets) {
     }
 }
 
-Write-Host "[OK] Synced $($SourceFiles.Count) core references + $($PackFiles.Count) optional pack(s) into 3 distribution targets." -ForegroundColor Green
+$Skills = Get-ChildItem -LiteralPath (Join-Path $RepoRoot 'skills') -Directory -Filter 'dual-office-*'
+foreach ($Skill in $Skills) {
+    $Dest = Join-Path $RepoRoot "plugins\dual-office-governance\skills\$($Skill.Name)"
+    New-Item -ItemType Directory -Path $Dest -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $Skill.FullName 'SKILL.md') -Destination $Dest -Force
+}
+Write-Host "[OK] Synced references, packs and $($Skills.Count) skills."

@@ -4,9 +4,11 @@
 
 [![Verify](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-2563eb.svg)](LICENSE)
-[العربية](README.ar.md) · [Installation](docs/install.md) · [v3.0.1](CHANGELOG.md)
+[العربية](README.ar.md) · [Installation](docs/install.md) · [v3.1.0](CHANGELOG.md)
 
-A workflow and a small set of tools for reviewing AI-assisted code. Give a fresh reviewer the acceptance criteria, the change and a way to reproduce the result. Keep the decision on hold when evidence is missing.
+Use the same acceptance criteria in Codex, Claude Code, Cursor, OpenCode, Gemini CLI or Antigravity. One agent implements the change. A fresh reviewer checks the exact revision and records what passed, failed or remains unverified.
+
+[Choose your client](docs/install.md) · [See what we tested](docs/verification.md) · [Four live Codex trials](benchmarks/README.md)
 
 ## Try it in a minute
 
@@ -40,19 +42,24 @@ For a small change, start with one extra review. Paste this into a new review se
 
 > Review this revision against my acceptance criteria. Inspect the diff and check whether tests were weakened. Cite the observed evidence for each criterion. Keep the source read-only. Return HOLD for a failed or unverified requirement. Report what would change that decision.
 
-For a longer project, see the [two-workspace guide](core/references/dual-office-guide.md) and [existing-project workflow](plugins/dual-office-governance/skills/dual-office-adopt-existing/SKILL.md).
+For a longer project, see the [two-workspace guide](core/references/dual-office-guide.md) and [existing-project workflow](skills/dual-office-adopt-existing/SKILL.md).
 
-## Choose the smallest setup
+## Set up a project
 
-| Need | Start here |
-|---|---|
-| One repository | Merge [AGENTS.md](project/AGENTS.md) and [references](project/references) with your existing instructions |
-| Repeatable pass/fail decisions | Adapt [review.mjs](templates/gates/review.mjs) and the [gate templates](templates/gates) |
-| Antigravity or Gemini CLI shell checks | Follow [host-specific setup](templates/hooks/README.md) |
-| Browser evidence | [Playwright smoke test](docs/verification.md#browser) at 375, 768 and 1280 px |
-| Antigravity skills or global GEMINI.md | [Isolated trial, install and undo](docs/install.md) |
+Choose an existing, trusted directory outside this checkout. Preview first. Replace `codex` with `claude-code`, `cursor`, `opencode`, `gemini-cli`, `antigravity` or `generic`.
 
-**Limits.** The installer copies rules and skills. It does not activate hooks, grant permissions or start agents. Shell filters inspect selected commands. Enforce read-only review with host or filesystem permissions. A passing check covers only the stated criterion.
+```sh
+node scripts/setup.mjs --host codex --target ../my-project --dry-run
+node scripts/setup.mjs --host codex --target ../my-project
+```
+
+Already have project instructions? Add `--skip-instructions` to both commands. Setup installs [six skills](skills), references and local checks. It refuses to overwrite unmanaged files. [Undo, optional shell filters and client setup](docs/install.md) are separate choices. No global settings change.
+
+## Switch reviewers without changing the criteria
+
+Keep the [owner's plan](examples/handoff/plan.json) separate from the reviewer's observations. Run the [handoff example](examples/handoff/) with stale evidence, then with fresh results. Use the [browser audit](docs/verification.md#browser) when the work affects a screen.
+
+**Limits.** Matching data cannot establish its authenticity. The owner controls the plan and the final decision. Enforce read-only access through host or filesystem permissions. Test coverage varies by client. In our [small pilot](benchmarks/README.md), Codex made both decisions correctly with and without guidance. The guided prompts used more tokens.
 
 [Compatibility and verification](docs/verification.md) · [Comparison protocol](docs/evaluation.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](docs/roadmap.md)
 

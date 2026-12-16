@@ -1,13 +1,18 @@
-## Dual-Office v3.0.1
+## One review plan across coding clients
 
-One agent builds. Another verifies. You decide.
+Set up Dual-Office in a project with Codex, Claude Code, Cursor, OpenCode, Gemini CLI or Antigravity. Use the generic profile for manual review. Each profile installs the same six skills, references and checks. Project setup leaves global settings alone.
 
-Run `node examples/demo/run.mjs` with Node.js 22 or newer. The same three HTTP checks catch two access errors in the initial service and approve the corrected service. Add `--json` to inspect the evidence.
+From the extracted directory with Node.js 22+ run the local HTTP demo and preview a project installation.
 
-- Consistent installation instructions across the English and Arabic guides, the project templates and the skills.
-- Both Antigravity and Gemini CLI payloads are tested with advisory shell restrictions enabled.
-- Windows and Bash installers support isolated trials and undo.
+```sh
+node examples/demo/run.mjs
+node scripts/setup.mjs --host codex --target ../my-project --dry-run
+```
 
-**Advisory sessions** — Set `DUAL_OFFICE_READONLY_DIR` explicitly before starting a review. This is the only variable the shell filter recognizes. Enforce read-only filesystem access in the host.
+Select an existing target directory. Use `--skip-instructions` to keep existing rules. Shell filters are opt-in. Review the [installation and undo guide](https://github.com/AkramFouad/dual-office/blob/v3.1.0/docs/install.md) before enabling them.
 
-See [installation](https://github.com/AkramFouad/dual-office/blob/v3.0.1/docs/install.md) and [verification coverage](https://github.com/AkramFouad/dual-office/blob/v3.0.1/docs/verification.md).
+- [Review across clients](https://github.com/AkramFouad/dual-office/tree/v3.1.0/examples/handoff) with a separate owner plan and revision-specific evidence.
+- [Verification by client](https://github.com/AkramFouad/dual-office/blob/v3.1.0/docs/verification.md) distinguishes simulated shell events from discovery and live sessions.
+- [Four live Codex trials](https://github.com/AkramFouad/dual-office/tree/v3.1.0/benchmarks) reached both expected decisions with and without guidance. Guided runs consumed more tokens. Cross-model effectiveness remains unmeasured.
+
+The SHA256SUMS file covers the attached distribution ZIP. [الدليل العربي](https://github.com/AkramFouad/dual-office/blob/v3.1.0/README.ar.md)

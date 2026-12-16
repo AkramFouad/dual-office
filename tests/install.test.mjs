@@ -31,7 +31,7 @@ test('upgrade, repeated install and undo restore earlier references, rules and p
   const rules = readFileSync(join(dir,'GEMINI.md'),'utf8');
   assert.ok(rules.includes(join(dir,'dual-office-references')));
   assert.ok(!rules.includes('~/.gemini/'));
-  assert.equal(JSON.parse(readFileSync(join(dir,plugin,'plugin.json'))).version,'3.0.1');
+  assert.equal(JSON.parse(readFileSync(join(dir,plugin,'plugin.json'))).version,'3.1.0');
   assert.equal(readdirSync(join(dir,'config/plugins')).length,2);
   const files = readdirSync(join(dir,'dual-office-references')).filter(name => name.endsWith('.md'));
   assert.equal(files.length,6);

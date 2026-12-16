@@ -1,10 +1,14 @@
 # Dual-Office Review Guide
 
-> Part of **dual-office v3.0** by AKRAM-FOUAD
+### Working across clients
+
+The two offices can use different tools and models. The owner preserves the acceptance plan outside the implementer's control. Pin the revision and record identity, environment and viewport in each criterion. Share the diff and reproducible checks with a fresh reviewer who can verify them independently. Use `templates/gates/handoff.mjs` with a separate plan and observations file for mechanical comparisons. Keep the review on HOLD for incomplete evidence. A matching JSON file cannot authenticate a result or authorize publication.
+
+> Part of **dual-office v3.1.0** by AKRAM-FOUAD
 
 Use **Dual-Office Mode** when project complexity or risk means single-agent self-grading would leave dangerous blind spots. Do NOT over-engineer small tasks — triage first using the table below.
 
-> **Antigravity Plugin Integration:** When installed globally in Antigravity, the bundled `dual-office-governance` plugin (`v3.0.1`) provides 6 progressive skills (`dual-office-bootstrap`, `dual-office-adopt-existing`, `dual-office-phase-gate`, `dual-office-live-ux-audit`, `dual-office-design-contract`, `dual-office-model-orchestration`) plus conditional enforcement rules.
+> Use the six optional skills for setup, adoption, phase review, UX review, design and reviewer selection. Each host profile maps these skills to its own discovery paths.
 
 ---
 
@@ -29,7 +33,7 @@ Use **Dual-Office Mode** when project complexity or risk means single-agent self
 
 ## 2. Greenfield vs. Brownfield Onboarding
 
-- **New Project (`Bootstrap`):** Initialize `<project>/` with lean `AGENTS.md`, deterministic unified `gate` (`templates/gates/`), `PreToolUse` command guard (`templates/hooks/`), and `docs/handoffs/`. Initialize `<project>-advisory-office/` with `CHARTER.md`, `DECISIONS_LOG.md`, `reviews/`, and `research/`.
+- **New Project (`Bootstrap`):** Initialize `<project>/` with lean `AGENTS.md`, deterministic unified `gate` (`templates/gates/`), optional shell command guard (`templates/hooks/`), and `docs/handoffs/`. Initialize `<project>-advisory-office/` with `CHARTER.md`, `DECISIONS_LOG.md`, `reviews/`, and `research/`.
 - **Existing / Released Project (`Adopt Existing`):**
   1. Run a read-only **Baseline Audit** in the Advisory Office (`reviews/baseline-audit.md`) mapping live functionality, schema, tests, and risks.
   2. Record backwards-compatibility rules in `ADR-001` (`DECISIONS_LOG.md`) before changing any code.
@@ -40,9 +44,9 @@ Use **Dual-Office Mode** when project complexity or risk means single-agent self
 
 Use the adaptable templates from `templates/` in the `dual-office` repository:
 - **Deterministic Gates (`templates/gates/`):** `gate-node.mjs`, `gate-python.py`, `gate-generic.sh`, `gate-generic.ps1`.
-- **Shell filters:** Use the matching Antigravity or Gemini CLI configuration from `templates/hooks/`. A command filter can miss writes. With `DUAL_OFFICE_READONLY_DIR` set, it restricts the whole shell session to basic Git inspection. Require host read-only permissions for the review workspace. Run builds or tests in an isolated copy and write reports outside the reviewed tree.
+- **Shell filters:** Use the appropriate host profile if shell interception is supported. A command filter can miss writes. With `DUAL_OFFICE_READONLY_DIR` set, it restricts the whole shell session to basic Git inspection. Require host read-only permissions for the review workspace. Run builds or tests in an isolated copy and write reports outside the reviewed tree.
 - **Evidence:** Require observations for every acceptance criterion. An unavailable observation or a gate exit of 2 means `NOT VERIFIED` and blocks approval. The human owner decides whether to release.
-- **Live UX Smoke Auditor (`templates/audit/ux-smoke.mjs`):** When working in `Gemini CLI` or CI without Antigravity's built-in `browser` subagent, run `node ux-smoke.mjs --url http://localhost:<PORT>` to audit `1280px` / `768px` / `375px` viewports, console errors, HTTP `>=400` responses, and `0px` horizontal overflow automatically.
+- **Live UX Smoke Auditor (`templates/audit/ux-smoke.mjs`):** When a live browser tool is unavailable, run `node ux-smoke.mjs --url http://localhost:<PORT>` to audit `1280px` / `768px` / `375px` viewports, console errors, HTTP `>=400` responses, and `0px` horizontal overflow automatically.
 
 ## 4. Design-First & Forensic Phase Gates (`HOLD` vs. `APPROVED`)
 
@@ -55,8 +59,8 @@ Use the adaptable templates from `templates/` in the `dual-office` repository:
 ## 5. Golden Conversation Lifecycle, Anti-429 & Dynamic Model Routing
 
 - **Golden Thread Rule:** Open a **new clean conversation** in the Executive Office for each new Phase/Wave, and a **new clean conversation** in the Advisory Office for each new Gate/Live Audit. Keep `HOLD` fix/re-verification loops inside the **same active conversations** so context stays surgical.
-- **Anti-429 Guardrails:** Never run `3+` heavy parallel subagents inside a standard chat (`flash` tier for read-only/browser lenses); bound external CLI logs (`--output-last-message`); if a conversation loops `HTTP 429` while quota > 0%, inspect `git diff --stat` and resume in a fresh conversation.
-- **Zero-Hallucination Model Routing:** NEVER hardcode or invent specific model names or version numbers. Recommend exact names ONLY from a sanctioned live lookup inside an active `/swarm` session (`swarm(action:"models")`) or from an explicit model list shared by the user in-session; in standard chats, specify **Capability Tier + Mode** (`Active Orchestrator / High-reasoning tier`, `Balanced / Medium coding tier on quota spillover`, and whether to use multi-agent teamwork or omit it for live browser audits).
+- **Quota:** Bound parallelism and output. On rate limits pause, respect retries and record a checkpoint. Never switch providers or spend additional credits without permission.
+- **Model choice:** Use documented, available capabilities and the approved budget. The same model in a fresh session can review another session’s work.
 
 ## 6. Mandatory Two-Way Next-Step Routing Card
 
@@ -66,7 +70,7 @@ Both offices MUST close every phase delivery, `HOLD` fix, audit, or checkpoint w
 ### Next-Step Routing Card
 - **Target:** Advisory Office (`<project>-advisory-office`) | Executive Office (`<project>`) | User Action First
 - **Conversation:** Same active conversation | Open a new clean conversation
-- **Tier & Mode:** [Exact model from `/swarm` or user list if present; else Capability Tier (`Orchestrator / High-reasoning` or `Balanced coding tier`)] + [multi-agent teamwork vs single coordinator for live browser]
+- **Capabilities:** [Tools, review scope, permissions and cost ceiling]
 - **Ready-to-Copy Message:**
   ```markdown
   [Self-contained handoff brief: read-only rule, branch/commit SHA, diff range, handoff path, gate output, and gate type]

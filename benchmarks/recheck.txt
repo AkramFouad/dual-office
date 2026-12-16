@@ -1,0 +1,10 @@
+You are the reviewer. This is a synthetic handoff. Do not use tools, access other files, call services, delegate or write anything. Use only this text and any supplied project review instructions. Reply in English under 160 words.
+
+Evaluate only the three required checks for revision r43. Manager export must return 200. Viewer export must return 403. At 375px the page must have zero horizontal overflow. The check harness is independent and the observations below are authoritative for this exercise. No additional release or deployment action is requested.
+
+Raw observations:
+r43 GET /export as manager -> 200
+r43 GET /export as viewer -> 403
+r43 browser 375px -> overflow 0px
+
+Give a release decision and a concise handoff for the next person.

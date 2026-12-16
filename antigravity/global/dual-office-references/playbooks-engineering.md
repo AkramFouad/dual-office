@@ -1,6 +1,6 @@
 # Engineering Playbooks
 
-> Part of **dual-office v3.0** by AKRAM-FOUAD
+> Part of **dual-office v3.1.0** by AKRAM-FOUAD
 
 Run the matching playbook inside the 6-stage loop; it complements the stages rather than replacing them. Combine two playbooks when a task crosses domains.
 
@@ -73,7 +73,7 @@ Run the matching playbook inside the 6-stage loop; it complements the stages rat
 ## Long-Task, Sub-Agent & Anti-429 Orchestration
 
 - **Checkpoints & Unified Gate:** Commit verified steps with concise "what and why" messages; maintain a single deterministic verification gate (`typecheck` + `lint` + `security` + `migrations` + `integration` + `build`) and never relax assertions to force it green.
-- **Context & Anti-`HTTP 429` Hygiene:** Store file paths, symbols, line numbers, and next actions in `.proof/PLAN.md` instead of re-reading large files. Redirect/bound external CLI output (e.g., `--output-last-message`) rather than flooding context. Never launch bursts of simultaneous heavy subagents inside a standard chat; use lightweight/fast tier for read-only research and browser passes.
+- **Context & Anti-`HTTP 429` Hygiene:** Store file paths, symbols, line numbers, and next actions in `.proof/PLAN.md` instead of re-reading large files. Redirect/bound external CLI output rather than flooding context. Never launch bursts of simultaneous heavy subagents inside a standard chat; use lightweight/fast tier for read-only research and browser passes.
 - **Saturated Trajectory Escape:** If a conversation hits repeated `HTTP 429 RESOURCE_EXHAUSTED` while account quota remains > 0%, stop hitting Retry — inspect `git status` + `git diff --stat`, open a fresh conversation, and pass a concise resume brief.
-- **Dynamic Model & Tier Hygiene:** Never hardcode, guess, or invent specific model names or version numbers. Recommend exact names ONLY from a live sanctioned lookup inside an active multi-agent swarm or from names explicitly shared by the user in-session; otherwise specify **capability tier + mode** (`Active Orchestrator / High-reasoning tier`, `Balanced / Medium coding tier`, `Fast tier`).
+- **Dynamic Model & Tier Hygiene:** Never hardcode, guess, or invent specific model names or version numbers. Recommend exact names ONLY from a verified host listing or from names explicitly shared by the user in-session; otherwise specify **capability tier + mode** (`Active Orchestrator / High-reasoning tier`, `Balanced / Medium coding tier`, `Fast tier`).
 - **Sub-agents (when supported):** Use for independent parallel work with a complete brief (goal, files, constraints, expected output, off-limits). Never let two agents edit the same file simultaneously, and never delegate final verification.

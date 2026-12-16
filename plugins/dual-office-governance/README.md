@@ -1,6 +1,6 @@
-# Dual-Office (`dual-office-governance` v3.0)
+# Dual-Office (`dual-office-governance` v3.1.0)
 
-The community-maintained Antigravity plugin bundled with **`dual-office v3.0`**. Combines evidence-first execution discipline in the **Executive Office** (`<project>/`) with an independent **Advisory & QA Office** (`<project>-advisory-office/`) for both **brand-new projects** and **existing/live brownfield repositories**, with **Mandatory Two-Way Next-Step Routing Cards** so neither office ever leaves the user guessing which conversation, mode, or prompt comes next.
+The community-maintained Antigravity plugin bundled with **`dual-office v3.1.0`**. Combines evidence-first execution discipline in the **Executive Office** (`<project>/`) with an independent **Advisory & QA Office** (`<project>-advisory-office/`) for both **brand-new projects** and **existing/live brownfield repositories**, with **Mandatory Two-Way Next-Step Routing Cards** so neither office ever leaves the user guessing which conversation, mode, or prompt comes next.
 
 ## Included Skills (`6` Modular Progressive Skills)
 1. **`dual-office-bootstrap`**: Scaffolds any **new** project into an Executive workspace (`<project>/`) + an independent Read-Only Advisory/QA workspace (`<project>-advisory-office/`), with lean `AGENTS.md`, `CHARTER.md`, `DECISIONS_LOG.md`, unified `gate`, and `PreToolUse` command guard.
@@ -8,7 +8,7 @@ The community-maintained Antigravity plugin bundled with **`dual-office v3.0`**.
 3. **`dual-office-phase-gate`**: Forensic 3-lens Phase Gate, Feature Gate, & `HOLD` Re-Verification protocol (`DB & Domain`, `Security & Architecture`, `QA & Real-Test Authenticity` + optional read-only `Codex` second opinion).
 4. **`dual-office-live-ux-audit`**: Live Browser End-to-End Product & UX Readiness audit across user roles, viewports (`1280px`, `768px`, `375px`), and locales (`RTL/LTR`), preventing backend vs. interface blind spots.
 5. **`dual-office-design-contract`**: Locks an explicit Visual Design System Contract (`research/design-system-reference.md` + archived visual reference + `ADR`) before UI waves.
-6. **`dual-office-model-orchestration`**: Anti-`429` multi-model routing playbook (dynamic `/swarm` lookup when active, capability-tier fallback outside `/swarm`, `flash` lenses, `/teamwork [skip-interview]` vs non-teamwork live browser chats, balanced-tier quota spillover, bounded `Codex CLI` delegation with `--output-last-message`) and Golden Conversation Lifecycle.
+6. **`dual-office-model-orchestration`**: Choose a reviewer by capability, available tools, approved access and budget.
 
 ## Quick Start
 - **New Project:** Prompt `Use dual-office-bootstrap to initialize a Dual-Office setup for this project.`
