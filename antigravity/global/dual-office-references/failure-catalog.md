@@ -1,6 +1,6 @@
 # Agent Failure Catalog
 
-> Part of **dual-office v3.0** (formerly gemini-proof) by AKRAM-FOUAD
+> Part of **dual-office v3.0** by AKRAM-FOUAD
 
 Consult this table whenever progress stalls, tests behave unexpectedly, or output quality feels off.
 

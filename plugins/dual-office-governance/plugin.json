@@ -1,7 +1,7 @@
 {
   "name": "dual-office-governance",
   "displayName": "Dual-Office",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Separate implementation from read-only review. Record acceptance evidence, audit an existing project and recheck fixes before handoff.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

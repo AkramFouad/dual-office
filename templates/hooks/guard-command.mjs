@@ -60,7 +60,7 @@ async function main() {
     }
   }
 
-  const readonlyDir = process.env.DUAL_OFFICE_READONLY_DIR || process.env.GEMINI_PROOF_READONLY_DIR;
+  const readonlyDir = process.env.DUAL_OFFICE_READONLY_DIR;
   // A shell string cannot reliably prove which path it will modify. Scope this
   // conservative mode to the review session, using OS permissions for isolation.
   if (readonlyDir && !/^git (?:status(?: --short| -sb)?|diff(?: --stat)?|log -[1-9]\d* --oneline)$/.test(command)) {

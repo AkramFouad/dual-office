@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# dual-office v3.0.0 Verification Suite (macOS / Linux)
+# dual-office v3.0.1 Verification Suite (macOS / Linux)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -8,7 +8,7 @@ PACKS_DIR="$REPO_ROOT/packs"
 TEMPLATES_DIR="$REPO_ROOT/templates"
 PLUGIN_ROOT="$REPO_ROOT/plugins/dual-office-governance"
 
-echo "=== Running dual-office v3.0.0 Verification Suite ==="
+echo "=== Running dual-office v3.0.1 Verification Suite ==="
 
 # 1. Project-specific pattern check
 if grep -rnE 'Gemini 3|Gemini 4|Claude|Neon|Carbon|Hydrogen|Opus|Sonnet|3\.1|4\.6|5\.5|Miyar|miyar' "$PLUGIN_ROOT" "$CORE_REFS" "$PACKS_DIR" "$TEMPLATES_DIR"; then
@@ -96,7 +96,7 @@ node --check "$TEMPLATES_DIR/audit/ux-smoke.mjs"
 
 printf '{"tool_input":{"CommandLine":"git status"}}' | node "$TEMPLATES_DIR/hooks/guard-command.mjs" | grep -q '"decision":"allow"'
 printf '{"tool_input":{"CommandLine":"DROP DATABASE prod;"}}' | node "$TEMPLATES_DIR/hooks/guard-command.mjs" | grep -q '"decision":"deny"'
-GEMINI_PROOF_READONLY_DIR=/tmp/exec-ro sh -c 'printf '\''{"tool_input":{"CommandLine":"rm -rf /tmp/exec-ro/src"}}'\'' | node "'"$TEMPLATES_DIR"'/hooks/guard-command.mjs"' | grep -q '"decision":"deny"'
+DUAL_OFFICE_READONLY_DIR=/tmp/exec-ro sh -c 'printf '\''{"tool_input":{"CommandLine":"rm -rf /tmp/exec-ro/src"}}'\'' | node "'"$TEMPLATES_DIR"'/hooks/guard-command.mjs"' | grep -q '"decision":"deny"'
 
 python_cmd=python3
 case "$(uname -s)" in

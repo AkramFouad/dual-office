@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    dual-office v3.0.0 Verification Suite (Parity, Pattern Scan, Manifest, Hook & Gate Tests, Isolated Install Tests)
+    dual-office v3.0.1 Verification Suite (Parity, Pattern Scan, Manifest, Hook & Gate Tests, Isolated Install Tests)
 #>
 $ErrorActionPreference = "Stop"
 
@@ -10,7 +10,7 @@ $PacksDir = Join-Path $RepoRoot "packs"
 $TemplatesDir = Join-Path $RepoRoot "templates"
 $PluginRoot = Join-Path $RepoRoot "plugins\dual-office-governance"
 
-Write-Host "=== Running dual-office v3.0.0 Verification Suite ===" -ForegroundColor Cyan
+Write-Host "=== Running dual-office v3.0.1 Verification Suite ===" -ForegroundColor Cyan
 
 # 1. Project-specific pattern: selected hardcoded model and project names
 $ScanFiles = @(Get-ChildItem -Path $PluginRoot -Recurse -File) +
@@ -89,7 +89,7 @@ Write-Host "[PASS] 2. Single-Source-of-Truth parity verified across all 3 distri
 # 3. Plugin Manifest, Asset & Skill Frontmatter Integrity
 $ManifestPath = Join-Path $PluginRoot "plugin.json"
 $Manifest = Get-Content -Path $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($Manifest.name -ne "dual-office-governance" -or $Manifest.version -ne "3.0.0") {
+if ($Manifest.name -ne "dual-office-governance" -or $Manifest.version -ne "3.0.1") {
     Write-Error "Unexpected plugin manifest metadata: name=$($Manifest.name), version=$($Manifest.version)"
     exit 1
 }
@@ -179,9 +179,9 @@ finally {
     $OutputEncoding = $PrevPipeEncoding
 }
 
-$PrevReadonly = $env:GEMINI_PROOF_READONLY_DIR
+$PrevReadonly = $env:DUAL_OFFICE_READONLY_DIR
 try {
-    $env:GEMINI_PROOF_READONLY_DIR = "C:\tmp\exec-ro"
+    $env:DUAL_OFFICE_READONLY_DIR = "C:\tmp\exec-ro"
     $RoOut = ('{"tool_input":{"CommandLine":"rm -rf C:/tmp/exec-ro/src"}}' | node $GuardScript | ConvertFrom-Json)
     if ($RoOut.decision -ne "deny") {
         Write-Error "guard-command.mjs failed read-only directory protection check."
@@ -190,9 +190,9 @@ try {
 }
 finally {
     if ($null -eq $PrevReadonly) {
-        Remove-Item Env:GEMINI_PROOF_READONLY_DIR -ErrorAction SilentlyContinue
+        Remove-Item Env:DUAL_OFFICE_READONLY_DIR -ErrorAction SilentlyContinue
     } else {
-        $env:GEMINI_PROOF_READONLY_DIR = $PrevReadonly
+        $env:DUAL_OFFICE_READONLY_DIR = $PrevReadonly
     }
 }
 

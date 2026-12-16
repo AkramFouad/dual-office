@@ -21,7 +21,7 @@ function install(dir, flag, status=0) {
 const plugin = 'config/plugins/dual-office-governance';
 test('upgrade, repeated install and undo restore earlier references, rules and plugin', t => {
   const dir = target(t);
-  const contents = ['GEMINI.md','gemini-proof-references/v2','dual-office-references/custom','config/plugins/other/keep',plugin+'/local'];
+  const contents = ['GEMINI.md','unrelated-references/custom.md','dual-office-references/custom','config/plugins/other/keep',plugin+'/local'];
   for (const file of contents) {
     const path = join(dir,file);
     mkdirSync(join(path,'..'), {recursive:true});
@@ -31,7 +31,7 @@ test('upgrade, repeated install and undo restore earlier references, rules and p
   const rules = readFileSync(join(dir,'GEMINI.md'),'utf8');
   assert.ok(rules.includes(join(dir,'dual-office-references')));
   assert.ok(!rules.includes('~/.gemini/'));
-  assert.equal(JSON.parse(readFileSync(join(dir,plugin,'plugin.json'))).version,'3.0.0');
+  assert.equal(JSON.parse(readFileSync(join(dir,plugin,'plugin.json'))).version,'3.0.1');
   assert.equal(readdirSync(join(dir,'config/plugins')).length,2);
   const files = readdirSync(join(dir,'dual-office-references')).filter(name => name.endsWith('.md'));
   assert.equal(files.length,6);

@@ -4,7 +4,7 @@
 
 [![Verify](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-2563eb.svg)](LICENSE)
-[العربية](README.ar.md) · [Upgrade from gemini-proof](docs/install.md) · [v3.0.0](CHANGELOG.md)
+[العربية](README.ar.md) · [Installation](docs/install.md) · [v3.0.1](CHANGELOG.md)
 
 A workflow and a small set of tools for reviewing AI-assisted code. Give a fresh reviewer the acceptance criteria, the change and a way to reproduce the result. Keep the decision on hold when evidence is missing.
 

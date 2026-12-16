@@ -1,14 +1,13 @@
-## Dual-Office v3.0.0
+## Dual-Office v3.0.1
 
 One agent builds. Another verifies. You decide.
 
-The project formerly known as gemini-proof now ships a runnable HTTP review. With Node.js 22+, run `node examples/demo/run.mjs` from the extracted source. The same three checks hold a faulty export and approve the corrected fixture. Add `--json` for structured evidence.
+Run `node examples/demo/run.mjs` with Node.js 22 or newer. The same three HTTP checks catch two access errors in the initial service and approve the corrected service. Add `--json` to inspect the evidence.
 
-- Separate Antigravity and Gemini CLI shell configurations, with rejection of malformed command payloads.
-- Missing required checks stop delivery with exit 2. A failed check exits 1.
-- Windows and Bash installers share one implementation and support undo. Previous rules, references and plugins are preserved.
-- Browser tests exercise Arabic RTL pages at three widths and cover broken and unreachable pages.
+- Consistent installation instructions across the English and Arabic guides, the project templates and the skills.
+- Both Antigravity and Gemini CLI payloads are tested with advisory shell restrictions enabled.
+- Windows and Bash installers support isolated trials and undo.
 
-**Upgrading** — The installer now requires Node.js 22+. Project templates moved to `project/`. Revisit existing hook paths and read-only settings. The advisory filter restricts the entire shell session when enabled. Enforce filesystem isolation in your host.
+**Advisory sessions** — Set `DUAL_OFFICE_READONLY_DIR` explicitly before starting a review. This is the only variable the shell filter recognizes. Enforce read-only filesystem access in the host.
 
-The demo uses local services. The included checks do not certify live AI sessions, marketplace availability or production security. See the installation and verification guides under `docs/`.
+See [installation](https://github.com/AkramFouad/dual-office/blob/v3.0.1/docs/install.md) and [verification coverage](https://github.com/AkramFouad/dual-office/blob/v3.0.1/docs/verification.md).

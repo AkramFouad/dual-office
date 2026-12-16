@@ -1,10 +1,10 @@
 # Dual-Office Review Guide
 
-> Part of **dual-office v3.0** (formerly gemini-proof) by AKRAM-FOUAD
+> Part of **dual-office v3.0** by AKRAM-FOUAD
 
 Use **Dual-Office Mode** when project complexity or risk means single-agent self-grading would leave dangerous blind spots. Do NOT over-engineer small tasks — triage first using the table below.
 
-> **Antigravity Plugin Integration:** When installed globally in Antigravity, the bundled `dual-office-governance` plugin (`v3.0.0`) provides 6 progressive skills (`dual-office-bootstrap`, `dual-office-adopt-existing`, `dual-office-phase-gate`, `dual-office-live-ux-audit`, `dual-office-design-contract`, `dual-office-model-orchestration`) plus conditional enforcement rules.
+> **Antigravity Plugin Integration:** When installed globally in Antigravity, the bundled `dual-office-governance` plugin (`v3.0.1`) provides 6 progressive skills (`dual-office-bootstrap`, `dual-office-adopt-existing`, `dual-office-phase-gate`, `dual-office-live-ux-audit`, `dual-office-design-contract`, `dual-office-model-orchestration`) plus conditional enforcement rules.
 
 ---
 
@@ -40,7 +40,7 @@ Use **Dual-Office Mode** when project complexity or risk means single-agent self
 
 Use the adaptable templates from `templates/` in the `dual-office` repository:
 - **Deterministic Gates (`templates/gates/`):** `gate-node.mjs`, `gate-python.py`, `gate-generic.sh`, `gate-generic.ps1`.
-- **Shell filters:** Use the matching Antigravity or Gemini CLI configuration from `templates/hooks/`. A command filter can miss writes. With `DUAL_OFFICE_READONLY_DIR` (legacy `GEMINI_PROOF_READONLY_DIR`) set, it restricts the whole shell session to basic Git inspection. Require host read-only permissions for the review workspace. Run builds or tests in an isolated copy and write reports outside the reviewed tree.
+- **Shell filters:** Use the matching Antigravity or Gemini CLI configuration from `templates/hooks/`. A command filter can miss writes. With `DUAL_OFFICE_READONLY_DIR` set, it restricts the whole shell session to basic Git inspection. Require host read-only permissions for the review workspace. Run builds or tests in an isolated copy and write reports outside the reviewed tree.
 - **Evidence:** Require observations for every acceptance criterion. An unavailable observation or a gate exit of 2 means `NOT VERIFIED` and blocks approval. The human owner decides whether to release.
 - **Live UX Smoke Auditor (`templates/audit/ux-smoke.mjs`):** When working in `Gemini CLI` or CI without Antigravity's built-in `browser` subagent, run `node ux-smoke.mjs --url http://localhost:<PORT>` to audit `1280px` / `768px` / `375px` viewports, console errors, HTTP `>=400` responses, and `0px` horizontal overflow automatically.
 

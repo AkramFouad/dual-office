@@ -1,4 +1,4 @@
-# Installation, upgrade and recovery
+# Installation and recovery
 
 Use Node.js 22 or newer. Keep this checkout outside the target. For a single project, merge [project/AGENTS.md](../project/AGENTS.md) and [references](../project/references/) manually. Preserve existing instructions and resolve filename conflicts. Grant only the permissions each role needs.
 
@@ -18,9 +18,9 @@ Inspect the trial before changing any shared settings. For a global install omit
 - Hooks, test gates, browser dependencies and project files are separate opt-ins. See [shell setup](../templates/hooks/README.md).
 - To provide context in a chat, use [SKILL.md](../gemini/dual-office/SKILL.md) and only the necessary reference files. File upload cannot enable local tools.
 
-## From gemini-proof v2
+## Review settings and recovery
 
-Update the existing remote to `https://github.com/AkramFouad/dual-office.git`. Project instructions moved from `antigravity/project/` to `project/`. The skill moved from `gemini/gemini-proof/` to `gemini/dual-office/`. Update custom paths and review the changed shell restrictions before upgrading. Keep the old `gemini-proof-references/` and old backups until you have reconciled customizations. V3 leaves them untouched.
+Use `project/` for repository instructions and `gemini/dual-office/` for the chat skill. Before enabling an advisory session, set `DUAL_OFFICE_READONLY_DIR` explicitly. This is the only supported environment variable for the advisory shell filter. Enforce read-only permissions separately in the host.
 
 Each install moves previous components into a unique `.dual-office-backups/install-*/previous/` directory inside the target. The most recent completed install can be reversed with `-Undo` or `--undo` on the same target. Repeat to roll back earlier v3 installations. If there was no previous component, undo removes it from active use. Post-install edits remain in `.dual-office-backups/undo-*/previous/`. Empty parent directories and recovery files remain. Protect these backups like the original settings.
 

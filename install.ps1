@@ -1,4 +1,4 @@
-# Dual-Office v3.0.0. Undo reverts the last install in this target.
+# Dual-Office v3.0.1. Undo reverts the last install in this target.
 param(
     [string]$TargetDir = (Join-Path $env:USERPROFILE ".gemini"),
     [switch]$CoreOnly,

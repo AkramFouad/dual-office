@@ -1,4 +1,4 @@
-Dual-Office v3.0.0
+Dual-Office v3.0.1
 راجع README.ar.md و docs/install.md قبل تثبيت القواعد العامة أو الإضافة.
 جرّب أولاً داخل مجلد مستقل باستخدام Node.js 22 أو أحدث.
 

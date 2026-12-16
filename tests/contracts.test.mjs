@@ -45,10 +45,10 @@ test('Windows pipe BOMs retain decisions', () => {
 });
 test('read-only mode restricts mutating shell commands even with relative paths', t => {
   const cwd = temp(t);
-  for (const key of ['DUAL_OFFICE_READONLY_DIR', 'GEMINI_PROOF_READONLY_DIR']) {
-    const opts = {cwd, env: {...process.env, [key]: cwd}};
-    assert.equal(decision(gemini('touch note.txt'), opts), 'deny');
-    assert.equal(decision(gemini('git status --short'), opts), 'allow');
+  const opts = {cwd, env: {...process.env, DUAL_OFFICE_READONLY_DIR: cwd}};
+  for (const payload of [agy, gemini]) {
+    assert.equal(decision(payload('touch note.txt'), opts), 'deny');
+    assert.equal(decision(payload('git status --short'), opts), 'allow');
   }
 });
 test('Antigravity runs the configured file from the directory of hooks.json', t => {
