@@ -92,4 +92,14 @@ jobs:
           tar -xzf $archive -C $dir
           $cli = @(Get-ChildItem -LiteralPath $dir -Recurse -Filter 'opencode.exe' -File)
           if ($cli.Count -ne 1) { throw 'Expected one OpenCode binary' }
+          # The isolated client cannot download its search helper at runtime.
+          $rgArchive = Join-Path $dir 'ripgrep.zip'
+          $rgUrl = 'https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-pc-windows-msvc.zip'
+          curl.exe --fail --silent --show-error --retry 2 --output $rgArchive $rgUrl
+          $rgHash = '124510b94b6baa3380d051fdf4650eaa80a302c876d611e9dba0b2e18d87493a'
+          if ((Get-FileHash $rgArchive -Algorithm SHA256).Hash -ne $rgHash) { throw 'ripgrep integrity check failed' }
+          Expand-Archive -LiteralPath $rgArchive -DestinationPath $dir
+          $rg = Join-Path $dir 'ripgrep-15.1.0-x86_64-pc-windows-msvc'
+          $env:PATH = $rg + ';' + $env:PATH
+          rg.exe --version
           python tests/opencode.py $cli[0].FullName

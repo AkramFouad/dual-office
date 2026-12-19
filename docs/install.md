@@ -27,7 +27,7 @@ See [coverage by client](verification.md) and [review across clients](../example
 
 ## Upgrade from v3.1.0
 
-Use the new distribution to repeat the project command with the original target and host, first with `--dry-run` and then without it. Existing hook and instruction choices persist. Restart the client to load the updated files. Manual installations require a fresh copy of the guard and verifier, including `review.mjs`. For OpenCode keep the relative paths in the [adapter](../adapters/opencode/dual-office.js).
+Use the new distribution to repeat the project command with the original target and host, first with `--dry-run` and then without it. Existing hook and instruction choices persist. Restart the client to load the updated files. Manual installations require a fresh copy of the guard and verifier, including `review.mjs`. For offline OpenCode 1.18.26 on Windows, confirm `rg --version` works in the client environment. Missing ripgrep prevented skill loading in our isolated test. Keep the relative paths in the [adapter](../adapters/opencode/dual-office.js).
 
 **CI behavior changed.** Matching JSON from `handoff.mjs` now exits 2 on HOLD. Move approval to [trusted independent checks](../examples/handoff/). Do not turn exit 2 into success.
 

@@ -22,7 +22,7 @@ Additional checks cover [Windows BOMs and command paths](../tests/contracts.test
 
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` on Windows or `bash scripts/verify.sh` on Unix. Requires Node.js 22+, npm, Python 3.10+ and Git. No external service or model is needed. Run the browser check separately.
 
-For the standalone Windows host check, use `python tests/opencode.py PATH_TO_OPENCODE_EXE` with the native executable. The test runs the installed adapter inside the actual client, isolates user settings and supplies its own local tool requests. It does not measure a model's decision quality.
+For the standalone Windows host check, use `python tests/opencode.py PATH_TO_OPENCODE_EXE` with the native executable and `rg.exe` (ripgrep) on PATH for offline skill discovery. The test runs the installed adapter inside the actual client, isolates user settings and supplies its own local tool requests. It does not measure a model's decision quality.
 
 ## Independent evidence
 

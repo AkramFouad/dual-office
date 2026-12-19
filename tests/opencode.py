@@ -1,6 +1,7 @@
 """Real OpenCode, scripted loopback tool requests. No login or inference."""
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -103,6 +104,8 @@ def exercise(exe, root, port, restricted):
 
 
 if __name__ == "__main__":
+    if not shutil.which("rg"):
+        raise RuntimeError("Offline skill discovery needs ripgrep (rg) on PATH")
     binary = str(Path(sys.argv[1]).resolve(strict=True))
     # Keep the client, its skill loader and Node on the same canonical path.
     with tempfile.TemporaryDirectory(prefix="office-test-", dir=os.getenv("RUNNER_TEMP")) as temp:
