@@ -95,7 +95,8 @@ jobs:
           # The isolated client cannot download its search helper at runtime.
           $rgArchive = Join-Path $dir 'ripgrep.zip'
           $rgUrl = 'https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-pc-windows-msvc.zip'
-          curl.exe --fail --silent --show-error --retry 2 --output $rgArchive $rgUrl
+          curl.exe --fail --location --proto-redir '=https' --silent --show-error --retry 2 --output $rgArchive $rgUrl
+          if ($LASTEXITCODE -ne 0) { throw 'ripgrep download failed' }
           $rgHash = '124510b94b6baa3380d051fdf4650eaa80a302c876d611e9dba0b2e18d87493a'
           if ((Get-FileHash $rgArchive -Algorithm SHA256).Hash -ne $rgHash) { throw 'ripgrep integrity check failed' }
           Expand-Archive -LiteralPath $rgArchive -DestinationPath $dir
