@@ -89,7 +89,8 @@ def exercise(exe, root, port, restricted):
     skill, shell = [e["part"] for e in events if e["type"] == "tool_use"]
     if (skill["tool"] != "skill" or skill["state"]["status"] != "completed" or
             "dual-office-phase-gate" not in skill["state"]["output"]):
-        raise RuntimeError("Review skill was not loaded")
+        detail = skill["state"].get("error", skill["state"].get("output", ""))[:300]
+        raise RuntimeError(f"Review skill was not loaded ({skill['tool']}, {skill['state']['status']}): {detail}")
     state = shell["state"]
     if shell["tool"] != "bash" or state["input"]["command"] != COMMAND:
         raise RuntimeError("Unexpected shell request")
@@ -97,17 +98,18 @@ def exercise(exe, root, port, restricted):
         if state["status"] != "error" or "Advisory shell restricted" not in state.get("error", ""):
             raise RuntimeError("Read-only filter did not reject the harmless probe")
     elif state["status"] != "completed" or state["output"].strip() != "office-test":
-        raise RuntimeError("Control did not run the harmless probe")
+        raise RuntimeError(f"Control failed: {state.get('error', '')[:300]}")
     print("PASS: skill loaded, shell", "blocked" if restricted else "allowed")
 
 
 if __name__ == "__main__":
     binary = str(Path(sys.argv[1]).resolve(strict=True))
-    with tempfile.TemporaryDirectory(prefix="office-test-") as temp:
+    # Keep the client, its skill loader and Node on the same canonical path.
+    with tempfile.TemporaryDirectory(prefix="office-test-", dir=os.getenv("RUNNER_TEMP")) as temp:
         with ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
             try:
                 for mode in (False, True):
-                    exercise(binary, Path(temp), server.server_port, mode)
+                    exercise(binary, Path(temp).resolve(strict=True), server.server_port, mode)
             finally:
                 server.shutdown()
