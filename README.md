@@ -4,7 +4,7 @@
 
 [![Verify](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-2563eb.svg)](LICENSE)
-[العربية](README.ar.md) · [Installation](docs/install.md) · [v3.1.0](CHANGELOG.md)
+[العربية](README.ar.md) · [Installation](docs/install.md) · [v3.1.1](CHANGELOG.md)
 
 Use the same acceptance criteria in Codex, Claude Code, Cursor, OpenCode, Gemini CLI or Antigravity. One agent implements the change. A fresh reviewer checks the exact revision and records what passed, failed or remains unverified.
 
@@ -57,7 +57,9 @@ Already have project instructions? Add `--skip-instructions` to both commands. S
 
 ## Switch reviewers without changing the criteria
 
-Keep the [owner's plan](examples/handoff/plan.json) separate from the reviewer's observations. Run the [handoff example](examples/handoff/) with stale evidence, then with fresh results. Use the [browser audit](docs/verification.md#browser) when the work affects a screen.
+A model can copy the expected values into a report. Since v3.1.1, even a matching `handoff.mjs` submission stays on **HOLD** (exit 2). Update CI to use [independent verification](examples/handoff/). Keep the plan and runner under reviewer control.
+
+In a Git clone run `node examples/handoff/run.mjs`. The verifier checks a committed source line and sends real HTTP requests to the local test fixtures. You should see two failed access checks followed by a full pass. Use the [browser audit](docs/verification.md#browser) for layout evidence.
 
 **Limits.** Matching data cannot establish its authenticity. The owner controls the plan and the final decision. Enforce read-only access through host or filesystem permissions. Test coverage varies by client. In our [small pilot](benchmarks/README.md), Codex made both decisions correctly with and without guidance. The guided prompts used more tokens.
 

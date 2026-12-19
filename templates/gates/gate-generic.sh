@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deterministic generic gate runner template from Dual-Office v3.1.0
+# Deterministic generic gate runner template from Dual-Office v3.1.1
 set -euo pipefail
 
 # Configure checks as "Name|Command"

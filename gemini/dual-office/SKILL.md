@@ -2,11 +2,11 @@
 name: dual-office
 description: Evidence-first execution, optional command filters, and Dual-Office for AI coding agents, crafted by AKRAM-FOUAD. Use for software engineering, debugging, UI/API/database implementation, automation scripts, code-backed data analysis, security/performance audits, technical research, and executable technical plans (or when invoked as "dual-office"). Guides a 6-stage loop (Understand, Explore, Decide, Split, Test, Fix) with modular playbooks and an Evidence Ledger so nothing is marked done without observed proof. Do NOT trigger for casual Q&A, voice-matched emails/messages (use match-my-writing-style), meeting prep (use prep-for-meetings), content remixing (use generate-fresh-ideas), or open-ended decision panels (use get-more-perspectives).
 author: AKRAM-FOUAD
-version: "3.1.0"
+version: "3.1.1"
 ---
 # dual-office
 
-> Authored & Maintained by **AKRAM-FOUAD** | v3.1.0 (Dual-Office)
+> Authored & Maintained by **AKRAM-FOUAD** | v3.1.1 (Dual-Office)
 
 Execute tasks with verifiable evidence. A task is done only when its success criteria pass with observed proof, never when output is merely drafted. Scale ceremony to task risk, but never skip verification.
 

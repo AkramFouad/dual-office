@@ -1,18 +1,13 @@
-## One review plan across coding clients
+## Dual-Office v3.1.1
 
-Set up Dual-Office in a project with Codex, Claude Code, Cursor, OpenCode, Gemini CLI or Antigravity. Use the generic profile for manual review. Each profile installs the same six skills, references and checks. Project setup leaves global settings alone.
+A submitted report can contain all the right numbers without a single test having run. This release separates a matching claim from a result the reviewer can reproduce.
 
-From the extracted directory with Node.js 22+ run the local HTTP demo and preview a project installation.
+- Fixed OpenCode plugin loading on Windows. The client test loads the phase-gate skill and checks both allowed and restricted operation using a harmless command and scripted local replies.
+- Added `verify-evidence.mjs` for independent committed-line, file digest and loopback HTTP checks against a pinned revision.
+- Fixed upgrades from v3.1.0 when setup introduces new managed files.
 
-```sh
-node examples/demo/run.mjs
-node scripts/setup.mjs --host codex --target ../my-project --dry-run
-```
+**CI migration required** — `handoff.mjs` now keeps matching submitted JSON on HOLD (exit 2, comparison MATCH). Replace approval steps that used it with [independent checks](https://github.com/AkramFouad/dual-office/tree/v3.1.1/examples/handoff). The verifier only covers the named criteria. Protect the plan and runner and check service provenance separately.
 
-Select an existing target directory. Use `--skip-instructions` to keep existing rules. Shell filters are opt-in. Review the [installation and undo guide](https://github.com/AkramFouad/dual-office/blob/v3.1.0/docs/install.md) before enabling them.
+From a trusted Git clone run `node examples/handoff/run.mjs`. The ZIP also includes the model-free HTTP demo at `node examples/demo/run.mjs`. The SHA256SUMS file covers the attached distribution ZIP.
 
-- [Review across clients](https://github.com/AkramFouad/dual-office/tree/v3.1.0/examples/handoff) with a separate owner plan and revision-specific evidence.
-- [Verification by client](https://github.com/AkramFouad/dual-office/blob/v3.1.0/docs/verification.md) distinguishes simulated shell events from discovery and live sessions.
-- [Four live Codex trials](https://github.com/AkramFouad/dual-office/tree/v3.1.0/benchmarks) reached both expected decisions with and without guidance. Guided runs consumed more tokens. Cross-model effectiveness remains unmeasured.
-
-The SHA256SUMS file covers the attached distribution ZIP. [الدليل العربي](https://github.com/AkramFouad/dual-office/blob/v3.1.0/README.ar.md)
+[Upgrade](https://github.com/AkramFouad/dual-office/blob/v3.1.1/docs/install.md) · [Coverage](https://github.com/AkramFouad/dual-office/blob/v3.1.1/docs/verification.md) · [العربية](https://github.com/AkramFouad/dual-office/blob/v3.1.1/README.ar.md)

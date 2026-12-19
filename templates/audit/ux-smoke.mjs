@@ -1,5 +1,5 @@
 // Standalone multi-viewport Playwright live UX smoke auditor (CLI / CI fallback)
-// Part of Dual-Office v3.1.0 | Requires: npm i -D playwright
+// Part of Dual-Office v3.1.1 | Requires: npm i -D playwright
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';

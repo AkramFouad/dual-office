@@ -12,12 +12,16 @@ description: >-
 Verify delivered work exclusively from actual code, SQL migrations, `git diff`, and real integration test implementations while keeping the Executive workspace **STRICT READ-ONLY**.
 
 ## Decision contract
-Use only evidence from the requested revision, identity and environment. A check on another revision, role or viewport is NOT VERIFIED. Report expected and observed results separately. HOLD on missing required evidence or any failed criterion. APPROVED is scoped to the checks and never authorizes deployment. For a text-only exercise with no tools, assess only the supplied observations, name the target of the next handoff and perform no file operations.
+First distinguish a text assessment from a verified gate. Use only observations from the requested revision, identity and environment. Record the exact source for each observation. A different commit, role or viewport is NOT VERIFIED. A missing check is not a discovered defect.
+
+**Text only or no tools** — stop here. Do not simulate the audit below. Return a short table of required checks, quoted observations and gaps. Never invent commands, results, files, line numbers, scores, defects or subsequent phases. A matching submission can be reported as MATCH. Keep the delivery on HOLD pending independent checks. In a hypothetical exercise that explicitly treats observations as authoritative, label the answer as a simulation.
+
+**Independent review** — preserve the owner-controlled plan and trusted verifier outside the implementer's control. Use `verify-evidence.mjs` for supported checks. Compare its actual output with the original requirements. For unsupported checks, reproduce them directly with a trusted harness and record the observations. Never treat a submitted JSON report, screenshot of a pass, model verdict or an exit code alone as independent proof. Keep HOLD on a failure or any unverified requirement. APPROVED covers only the tested scope and never authorizes deployment.
 
 ## Strict Rules
 - NEVER create, edit, delete, stage, commit, or run state-mutating commands inside the Executive repository (`<project>`).
 - Write reports, ADRs, and research ONLY inside `<project>-advisory-office`.
-- Every finding MUST cite exact `<file>:<line>` (verified by reading the file or diff directly), real exploit/failure path, and exact surgical fix. Never invent line numbers or trust handoff claims unverified.
+- Every source finding MUST cite exact `<file>:<line>` (verified by reading the file or diff directly), real exploit/failure path, and exact surgical fix. Never invent line numbers or trust handoff claims unverified.
 
 ## Mode A: Full Phase Gate Audit (`reviews/phase-N-gate.md`)
 
@@ -42,7 +46,7 @@ If the owner permits sharing, send only the approved evidence to a separate revi
 
 ### Step 4: Write Report & Copy-Paste Executive Directive
 Write `<advisory>/reviews/phase-N-gate.md` (1–2 concise pages, zero bloat):
-1. **Header:** Date, inspected commit(s), Score (`/10`), Verdict (**`✅ APPROVED`** or **`⛔ HOLD`**), counts (`P0 / P1 / P2`), and 1-line note on second opinion if applicable.
+1. **Header:** Date, inspected commit(s), Verdict (**`✅ APPROVED`** or **`⛔ HOLD`**), counts (`P0 / P1 / P2`), and 1-line note on second opinion if applicable.
 2. **Verified Passes:** Concrete items proven in code with `[file](file:///...)` links.
 3. **Findings Tables (`P0` Blockers, `P1` Must-Fix, `P2` Improvements):** Exact `file:line`, failure/exploit path, and exact fix. (Require all acceptance evidence and zero `P0` or `P1` findings for `APPROVED`. Missing required evidence means `HOLD`).
 4. **Copy-Paste Executive Directive:**

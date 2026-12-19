@@ -1,5 +1,11 @@
 # Dual-Office changelog
 
+## v3.1.1
+
+- Fixed Windows OpenCode plugin initialization and tested the real client against a loopback fixture.
+- Added [independent observations](examples/handoff/) tied to a Git commit. **CI change** — matching submitted JSON now returns HOLD and exit 2 from `handoff.mjs`. Use `verify-evidence.mjs` with a reviewer-owned plan to gate supported checks.
+- Project upgrades can add a new verifier without overwriting existing files.
+
 ## v3.1.0
 
 - Added project-local setup, preview and undo for six clients and a generic workflow. Keep owner instructions with `--skip-instructions`.

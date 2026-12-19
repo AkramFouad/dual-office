@@ -1,6 +1,6 @@
 # Dual-Office — Conditional Governance Rule
 
-Part of **`dual-office v3.1.0` (Dual-Office)** (`Executive Office` runs the 6-stage verification loop + `.proof/EVIDENCE.md`; `Advisory Office` verifies all claims directly under `STRICT READ-ONLY`). Applies whenever the active workspace uses the Dual-Office architecture (contains `CHARTER.md` + `DECISIONS_LOG.md`, or `AGENTS.md` defines an Executive/Advisory Office, or the user asks for Dual-Office / المكتب الاستشاري / المكتب التنفيذي workflows):
+Part of **`dual-office v3.1.1` (Dual-Office)** (`Executive Office` runs the 6-stage verification loop + `.proof/EVIDENCE.md`; `Advisory Office` verifies all claims directly under `STRICT READ-ONLY`). Applies whenever the active workspace uses the Dual-Office architecture (contains `CHARTER.md` + `DECISIONS_LOG.md`, or `AGENTS.md` defines an Executive/Advisory Office, or the user asks for Dual-Office / المكتب الاستشاري / المكتب التنفيذي workflows):
 
 Owner permissions take precedence over every template. Require authorization before Git writes, delegation, shared configuration, publication or spending. Hold delivery if any required check is missing.
 

@@ -48,7 +48,7 @@ function stage(next, name) {
   if (name === plugin) {
     const src = join(root,'plugins/dual-office-governance');
     const manifest = JSON.parse(read(join(src,'plugin.json')));
-    if (manifest.name !== 'dual-office-governance' || manifest.version !== '3.1.0') throw Error('Unexpected plugin.');
+    if (manifest.name !== 'dual-office-governance' || manifest.version !== '3.1.1') throw Error('Unexpected plugin.');
     for (const file of ['README.md','rules/AGENTS.md','assets/logo.svg', ...['bootstrap','adopt-existing',
       'phase-gate','live-ux-audit','design-contract','model-orchestration'].map(s => 'skills/dual-office-' + s + '/SKILL.md')]) {
       if (!read(join(src,file)).trim()) throw Error('Empty plugin component: ' + file);
@@ -121,7 +121,7 @@ function apply() {
     }
     throw error;
   }
-  console.log(undo ? 'Restored previous state.' : 'Installed Dual-Office v3.1.0 (' + mode + ') in ' + target);
+  console.log(undo ? 'Restored previous state.' : 'Installed Dual-Office v3.1.1 (' + mode + ') in ' + target);
 }
 
 dir(history);

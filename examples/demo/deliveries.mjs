@@ -2,8 +2,9 @@
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 
-export async function startDelivery(revision) {
+export async function startDelivery(revision, commit) {
   const server = createServer((req, res) => {
+    if (commit) res.setHeader('X-Dual-Office-Revision',commit);
     if (req.method !== 'GET' || req.url !== '/exports') return res.writeHead(404).end();
     const role = req.headers['x-fixture-role'];
     if (revision === 'corrected' && role !== 'admin') {

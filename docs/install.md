@@ -25,6 +25,12 @@ node scripts/setup.mjs --host claude-code --target ../my-project
 
 See [coverage by client](verification.md) and [review across clients](../examples/handoff/README.md).
 
+## Upgrade from v3.1.0
+
+Use the new distribution to repeat the project command with the original target and host, first with `--dry-run` and then without it. Existing hook and instruction choices persist. Restart the client to load the updated files. Manual installations require a fresh copy of the guard and verifier, including `review.mjs`. For OpenCode keep the relative paths in the [adapter](../adapters/opencode/dual-office.js).
+
+**CI behavior changed.** Matching JSON from `handoff.mjs` now exits 2 on HOLD. Move approval to [trusted independent checks](../examples/handoff/). Do not turn exit 2 into success.
+
 ## Separate Antigravity installer
 
 The following commands are for the optional rules and plugin distribution only. Their backup and undo procedures differ from project setup.

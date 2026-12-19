@@ -100,6 +100,10 @@ function main() {
     return all;
   }
   const previous = collect(old.clients);
+  // An older distribution did not own newly introduced templates.
+  for (const path of previous.keys()) {
+    if (!Object.hasOwn(old.digests,path)) previous.delete(path);
+  }
   const next = collect(clients);
   const changes = [];
   for (const name of new Set([...previous.keys(),...next.keys()])) {

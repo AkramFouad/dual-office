@@ -88,7 +88,10 @@ export function handle(input, host = detect(input)) {
   return reason ? {decision: 'deny', reason} : {decision: 'allow'};
 }
 
-if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Embedded runtimes can use a virtual executable path. Avoid resolving it on import.
+// Older Node 22 builds need the path fallback when import.meta.main is absent.
+if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
+    realpathSync(process.argv[1]) === fileURLToPath(import.meta.url))) {
   let input;
   try { input = JSON.parse(await readStdin()); } catch { input = null; }
   process.stdout.write(JSON.stringify(handle(input, process.argv[2])) + '\n');

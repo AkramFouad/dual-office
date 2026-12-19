@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# dual-office v3.1.0 Verification Suite (macOS / Linux)
+# dual-office v3.1.1 Verification Suite (macOS / Linux)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -8,7 +8,7 @@ PACKS_DIR="$REPO_ROOT/packs"
 TEMPLATES_DIR="$REPO_ROOT/templates"
 PLUGIN_ROOT="$REPO_ROOT/plugins/dual-office-governance"
 
-echo "=== Running dual-office v3.1.0 Verification Suite ==="
+echo "=== Running dual-office v3.1.1 Verification Suite ==="
 
 # 1. Project-specific pattern check
 if grep -rnE 'Gemini 3|Gemini 4|Claude [0-9]|Neon|Carbon|Hydrogen|Opus|Sonnet|GPT-[0-9]|Miyar|miyar' "$PLUGIN_ROOT" "$CORE_REFS" "$PACKS_DIR" "$TEMPLATES_DIR"; then
@@ -107,5 +107,5 @@ echo "[PASS] 4. Shell filter templates, syntax checks & fixture-based shell test
 
 # 5. Run the same executable contracts on both platforms.
 cd "$REPO_ROOT"
-DUAL_OFFICE_TEST_SHELL=bash node --test tests/contracts.test.mjs tests/install.test.mjs tests/review.test.mjs tests/platforms.test.mjs
+DUAL_OFFICE_TEST_SHELL=bash node --test tests/contracts.test.mjs tests/install.test.mjs tests/review.test.mjs tests/platforms.test.mjs tests/evidence.test.mjs
 echo "[PASS] 5. Behavioral tests and isolated installations passed."

@@ -11,7 +11,7 @@ The [workflow](../.github/workflows/verify.yml) runs on Windows and Ubuntu with 
 | Codex | Bash protocol fixtures. [Four live text sessions](../benchmarks/README.md) with CLI 0.177.3 on Windows | Automatic skill invocation and live hook enforcement |
 | Claude Code | Bash protocol fixtures including preservation of native prompts | Live client and model |
 | Cursor | `beforeShellExecution` protocol fixtures | Live client and model |
-| OpenCode | Direct plugin callback tests. CLI 1.18.26 `opencode debug skill` listed the six skills on Windows | A live model session invoking the plugin |
+| OpenCode | [Real CLI 1.18.26 on Windows](../tests/opencode.py) loads the skill and allows or blocks a harmless command with local scripted replies | A live model session invoking the plugin |
 | Gemini CLI | `BeforeTool` fixtures. Isolated CLI 0.35.1 skill listing stopped at authentication | Client discovery and live enforcement |
 | Antigravity | `PreToolUse` fixtures and separate strict plugin validation job | Live client behavior and project skill discovery |
 | Generic | Local files and [JSON handoff](../examples/handoff/) | Manual use only |
@@ -21,6 +21,12 @@ Additional checks cover [Windows BOMs and command paths](../tests/contracts.test
 ## Core checks
 
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` on Windows or `bash scripts/verify.sh` on Unix. Requires Node.js 22+, npm, Python 3.10+ and Git. No external service or model is needed. Run the browser check separately.
+
+For the standalone Windows host check, use `python tests/opencode.py PATH_TO_OPENCODE_EXE` with the native executable. The test runs the installed adapter inside the actual client, isolates user settings and supplies its own local tool requests. It does not measure a model's decision quality.
+
+## Independent evidence
+
+[Verifier tests](../tests/evidence.test.mjs) create disposable Git fixtures, reject invented file references and stale revisions, and exercise role-specific HTTP responses, redirects and changes during review. [The guide](../examples/handoff/) documents the trusted inputs and supported observations. The offline comparator alone never returns exit 0. Matching submitted values remain on HOLD.
 
 ## Gate semantics
 

@@ -21,9 +21,16 @@ async function compare(plan, observations) {
     const row = results.get(criterion);
     return {criterion, expected, observe: () => row?.revision === revision ? row.actual : undefined};
   }));
+  // A claim can match the plan without any underlying test being run.
   const incomplete = report.rows.some(row => row.status === 'NOT VERIFIED');
-  process.exitCode = incomplete ? 2 : report.verdict === 'HOLD' ? 1 : 0;
-  return {revision, ...report};
+  const match = report.verdict === 'APPROVED';
+  process.exitCode = incomplete || match ? 2 : 1;
+  const rows = report.rows.map(row => ({
+    ...row, status: row.status === 'PASS' ? 'MATCH' : row.status,
+  }));
+  return {revision, source:'submitted', verdict:'HOLD',
+    comparison:incomplete ? 'INCOMPLETE' : match ? 'MATCH' : 'MISMATCH',
+    next:'Run independent checks against the pinned revision.',rows};
 }
 
 try {

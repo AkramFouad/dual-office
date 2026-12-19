@@ -142,7 +142,9 @@ test('handoff keeps reviewer expectations separate and rejects missing, stale or
     assert.ok([0,1,2].includes(r.status),r.stderr);
     return [r.status,JSON.parse(r.stdout).verdict];
   };
-  assert.deepEqual(run(good),[0,'APPROVED']);
+  // Perfectly matching numbers can be fabricated. Offline comparison cannot approve.
+  assert.deepEqual(run(good),[2,'HOLD']);
+  assert.deepEqual(run(good.map(row=>({...row,verified:true,proof:'invented'}))),[2,'HOLD']);
   const [first,...rest]=good;
   assert.deepEqual(run([{...first,actual:403,expected:403},...rest]),[1,'HOLD']);
   for(const bad of [[],rest,[...good,first],[{...first,revision:'other'},...rest],
@@ -160,4 +162,24 @@ test('Windows short paths work without allowing shell interpolation',()=>{
   for(const segment of ['%TEMP%', '$HOME', 'a"b', 'a\nb', '`pwd`']) {
     assert.throws(()=>hookConfig('codex',path.replace('RUNNER~1',segment)));
   }
+});
+
+test('upgrade introduces new gates without overwriting pre-existing files',t=>{
+  const dir=workspace(t);
+  const key='.dual-office/templates/gates/verify-evidence.mjs';
+  const gate=join(dir,key);
+  const index=join(dir,'.dual-office/setup.json');
+  assert.equal(install(dir,'opencode','--hooks').status,0);
+  const previous=JSON.parse(read(index));
+  delete previous.digests[key];
+  writeFileSync(index,JSON.stringify(previous));
+  writeFileSync(gate,'owner file');
+  assert.notEqual(install(dir,'opencode').status,0);
+  assert.equal(read(gate),'owner file');
+  rmSync(gate);
+  const upgraded=install(dir,'opencode');
+  assert.equal(upgraded.status,0,upgraded.stderr);
+  assert.equal(read(gate),read('templates/gates/verify-evidence.mjs'));
+  assert.equal(install(dir,'opencode','--undo').status,0);
+  assert.ok(!existsSync(gate));
 });

@@ -1,6 +1,6 @@
 # 3D Games & Blender Pipeline
 
-> Optional Domain Pack for **Dual-Office v3.1.0** by AKRAM-FOUAD
+> Optional Domain Pack for **Dual-Office v3.1.1** by AKRAM-FOUAD
 
 Use Blender as the default 3D modeling and asset-processing tool for 3D games and assets. Do not hand-write mesh geometry arrays or ship placeholder cubes when real assets can be sourced or scripted.
 

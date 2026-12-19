@@ -1,6 +1,6 @@
-# Dual-Office (`dual-office-governance` v3.1.0)
+# Dual-Office (`dual-office-governance` v3.1.1)
 
-The community-maintained Antigravity plugin bundled with **`dual-office v3.1.0`**. Combines evidence-first execution discipline in the **Executive Office** (`<project>/`) with an independent **Advisory & QA Office** (`<project>-advisory-office/`) for both **brand-new projects** and **existing/live brownfield repositories**, with **Mandatory Two-Way Next-Step Routing Cards** so neither office ever leaves the user guessing which conversation, mode, or prompt comes next.
+The community-maintained Antigravity plugin bundled with **`dual-office v3.1.1`**. Combines evidence-first execution discipline in the **Executive Office** (`<project>/`) with an independent **Advisory & QA Office** (`<project>-advisory-office/`) for both **brand-new projects** and **existing/live brownfield repositories**, with **Mandatory Two-Way Next-Step Routing Cards** so neither office ever leaves the user guessing which conversation, mode, or prompt comes next.
 
 ## Included Skills (`6` Modular Progressive Skills)
 1. **`dual-office-bootstrap`**: Scaffolds any **new** project into an Executive workspace (`<project>/`) + an independent Read-Only Advisory/QA workspace (`<project>-advisory-office/`), with lean `AGENTS.md`, `CHARTER.md`, `DECISIONS_LOG.md`, unified `gate`, and `PreToolUse` command guard.

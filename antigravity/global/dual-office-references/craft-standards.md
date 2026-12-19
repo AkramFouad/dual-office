@@ -1,6 +1,6 @@
 # Craft Standards
 
-> Part of **dual-office v3.1.0** by AKRAM-FOUAD
+> Part of **dual-office v3.1.1** by AKRAM-FOUAD
 
 Working is the baseline; deliverables should also look deliberate and production-ready. **Priority 0:** if an existing repository has an established Design System, Design Contract (`ADR`), or brand guidelines, follow it strictly rather than overriding it. Otherwise choose Preset A or Preset B below before writing UI.
 

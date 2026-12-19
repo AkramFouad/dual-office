@@ -1,6 +1,6 @@
 # Toolbox & GitHub-First Protocol
 
-> Part of **dual-office v3.1.0** by AKRAM-FOUAD
+> Part of **dual-office v3.1.1** by AKRAM-FOUAD
 
 Choose tools to eliminate guessing and produce observable proof. Always check availability before relying on a tool (`git --version`, `gh --version`, `node -v`, `python3 --version`, `blender --version`). Ask before installing system-wide tools outside the project folder, stating what will be installed and from where.
 
