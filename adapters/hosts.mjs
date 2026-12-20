@@ -19,5 +19,13 @@ export function hookConfig(host, path) {
   if (host === 'cursor') return {version:1, hooks:{beforeShellExecution:[{command,failClosed:true}]}};
   const event = host === 'gemini-cli' ? 'BeforeTool' : 'PreToolUse';
   const tool = host === 'antigravity' ? 'run_command' : host === 'gemini-cli' ? 'run_shell_command' : 'Bash';
-  return {hooks:{[event]:[{matcher:host === 'antigravity' ? tool : '^' + tool + '$', hooks:[{type:'command',command}]}]}};
+  const adaptive = normalized.replace(/hooks\/guard-command\.mjs$/, 'gates/adaptive.mjs');
+  const handler = action => [{hooks:[{type:'command',command:'node "' + adaptive + '" ' + action + ' ' + host}]}];
+  const prompt = host === 'gemini-cli' ? 'BeforeAgent' : 'UserPromptSubmit';
+  const finish = host === 'gemini-cli' ? 'AfterAgent' : 'Stop';
+  const after = host === 'gemini-cli' ? 'AfterTool' : 'PostToolUse';
+  const edits = host === 'gemini-cli' ? '^(write_file|replace)$' : host === 'codex' ? '^apply_patch$' : '^(Edit|Write|MultiEdit)$';
+  const lifecycle = host === 'antigravity' ? {} : {[prompt]:handler('prompt'),
+    [after]:[{matcher:edits,...handler('changed')[0]}],[finish]:handler('finish')};
+  return {hooks:{...lifecycle, [event]:[{matcher:host === 'antigravity' ? tool : '^' + tool + '$', hooks:[{type:'command',command}]}]}};
 }

@@ -1,6 +1,6 @@
 # Agent Failure Catalog
 
-> Part of **dual-office v3.1.1** by AKRAM-FOUAD
+> Part of **dual-office v4.0.0** by AKRAM-FOUAD
 
 Consult this table whenever progress stalls, tests behave unexpectedly, or output quality feels off.
 

@@ -27,6 +27,8 @@ class Fixture(BaseHTTPRequestHandler):
         if not body.get("stream") or not any("office-confirm" in str(m) for m in messages):
             self.send_error(400)
             return
+        if any("Dual-Office v4 | Mode:" in str(m) for m in messages):
+            self.server.routed = True
         index = sum(m["role"] == "tool" for m in messages)
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
@@ -82,8 +84,10 @@ def exercise(exe, root, port, restricted):
                                    "limit": {"context": 16384, "output": 512}}}}}}
     (project / "opencode.json").write_text(json.dumps(config), encoding="utf8")
     result = subprocess.run([exe, "run", "--format", "json", "--title", "Local review",
-                             "--model", "lab/fixture"], cwd=project, env=env, check=True,
+                             "--model", "lab/fixture"], cwd=project, env=env, check=False,
                             input="office-confirm", capture_output=True, encoding="utf8", timeout=90)
+    if result.returncode:
+        raise RuntimeError(result.stderr[-600:] + result.stdout[-400:])
     events = [json.loads(line) for line in result.stdout.splitlines() if line]
     if any(e["type"] == "error" for e in events):
         raise RuntimeError("OpenCode reported an error")
@@ -113,6 +117,9 @@ if __name__ == "__main__":
             threading.Thread(target=server.serve_forever, daemon=True).start()
             try:
                 for mode in (False, True):
+                    server.routed = False
                     exercise(binary, Path(temp).resolve(strict=True), server.server_port, mode)
+                    if not server.routed:
+                        raise RuntimeError("Prompt did not reach the model with routing context")
             finally:
                 server.shutdown()

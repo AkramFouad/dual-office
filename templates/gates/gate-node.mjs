@@ -1,4 +1,4 @@
-// Deterministic Node.js / pnpm gate runner template from Dual-Office v3.1.1
+// Deterministic Node.js / pnpm gate runner template from Dual-Office v4.0.0
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { resolve } from 'node:path';

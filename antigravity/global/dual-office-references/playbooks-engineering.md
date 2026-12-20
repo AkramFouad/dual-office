@@ -1,6 +1,6 @@
 # Engineering Playbooks
 
-> Part of **dual-office v3.1.1** by AKRAM-FOUAD
+> Part of **dual-office v4.0.0** by AKRAM-FOUAD
 
 Run the matching playbook inside the 6-stage loop; it complements the stages rather than replacing them. Combine two playbooks when a task crosses domains.
 

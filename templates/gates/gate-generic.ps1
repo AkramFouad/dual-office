@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Deterministic generic gate runner template from Dual-Office v3.1.1
+    Deterministic generic gate runner template from Dual-Office v4.0.0
 #>
 $ErrorActionPreference = "Stop"
 

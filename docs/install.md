@@ -25,7 +25,9 @@ node scripts/setup.mjs --host claude-code --target ../my-project
 
 See [coverage by client](verification.md) and [review across clients](../examples/handoff/README.md).
 
-## Upgrade from v3.1.0
+## Upgrade to v4
+
+**Review new events first.** The `--hooks` option now includes [adaptive routing and local review](adaptive.md) where supported. A dry run lists affected paths. Inspect the generated files in a disposable project before applying the upgrade. In a manual installation, copy the full gates directory and update adapter imports together.
 
 Use the new distribution to repeat the project command with the original target and host, first with `--dry-run` and then without it. Existing hook and instruction choices persist. Restart the client to load the updated files. Manual installations require a fresh copy of the guard and verifier, including `review.mjs`. For offline OpenCode 1.18.26 on Windows, confirm `rg --version` works in the client environment. Missing ripgrep prevented skill loading in our isolated test. Keep the relative paths in the [adapter](../adapters/opencode/dual-office.js).
 

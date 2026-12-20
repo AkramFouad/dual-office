@@ -1,5 +1,11 @@
 # Dual-Office changelog
 
+## v4.0.0
+
+- Added [adaptive routing](docs/adaptive.md) for Arabic and English tasks, bounded workspace profiling and changed-path reassessment.
+- Added prompt and local review adapters, a portable plugin generator and an OpenCode endpoint assertion.
+- Review new lifecycle commands before renewing hook trust. Existing owner files and project permissions remain under your control.
+
 ## v3.1.1
 
 - Fixed Windows OpenCode plugin initialization and tested the real client against a loopback fixture.

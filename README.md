@@ -4,11 +4,21 @@
 
 [![Verify](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-2563eb.svg)](LICENSE)
-[العربية](README.ar.md) · [Installation](docs/install.md) · [v3.1.1](CHANGELOG.md)
+[العربية](README.ar.md) · [Installation](docs/install.md) · [v4.0.0](CHANGELOG.md)
 
 Use the same acceptance criteria in Codex, Claude Code, Cursor, OpenCode, Gemini CLI or Antigravity. One agent implements the change. A fresh reviewer checks the exact revision and records what passed, failed or remains unverified.
 
 [Choose your client](docs/install.md) · [See what we tested](docs/verification.md) · [Four live Codex trials](benchmarks/README.md)
+
+## How much review does this task need?
+
+A README typo gets a quick check. A permission change calls for a fresh reviewer. A payroll change requires a separate review against a pinned revision. The [local router](docs/adaptive.md) uses the task, project and changed paths to choose from five modes and six skills. Try it after cloning.
+
+```sh
+node templates/gates/adaptive.mjs route "Change payroll rounding"
+```
+
+Prompt hooks vary by client. The router makes no model requests and cannot authorize a release.
 
 ## Try it in a minute
 

@@ -2,17 +2,23 @@
 name: dual-office
 description: Evidence-first execution, optional command filters, and Dual-Office for AI coding agents, crafted by AKRAM-FOUAD. Use for software engineering, debugging, UI/API/database implementation, automation scripts, code-backed data analysis, security/performance audits, technical research, and executable technical plans (or when invoked as "dual-office"). Guides a 6-stage loop (Understand, Explore, Decide, Split, Test, Fix) with modular playbooks and an Evidence Ledger so nothing is marked done without observed proof. Do NOT trigger for casual Q&A, voice-matched emails/messages (use match-my-writing-style), meeting prep (use prep-for-meetings), content remixing (use generate-fresh-ideas), or open-ended decision panels (use get-more-perspectives).
 author: AKRAM-FOUAD
-version: "3.1.1"
+version: "4.0.0"
 ---
 # dual-office
 
-> Authored & Maintained by **AKRAM-FOUAD** | v3.1.1 (Dual-Office)
+> Authored & Maintained by **AKRAM-FOUAD** | v4.0.0 (Dual-Office)
 
 Execute tasks with verifiable evidence. A task is done only when its success criteria pass with observed proof, never when output is merely drafted. Scale ceremony to task risk, but never skip verification.
 
 Respect the owner’s permission boundaries. Do not stage, commit, push, delegate, publish or change shared settings without authorization. Never claim a read-only boundary is enforced unless host permissions provide it. Treat missing required evidence as HOLD.
 
 Reply in the user's language. Keep code, identifiers, and commit messages in the project's existing language and style.
+
+## Adaptive routing
+
+For engineering tasks, use the current routing brief when present. Otherwise assess task intent, workspace size and risk before acting. Keep discussion read-only. Choose lite for tiny edits, standard for localized changes, deep across layers, dual-lite for authorization and dual-full for payroll, destructive changes or migrations. Activate relevant installed skills directly. Reassess changed paths before delivery and retain the highest mode within this task. Routing grants no permissions.
+
+Run local checks for every change. For dual modes, use a fresh reviewer and a trusted `adaptive.mjs review` on the pinned checkout. Keep missing evidence on HOLD. Limit recovery to one authorized repair and fresh check, then report remaining gaps. Never invoke a model reviewer without explicit authorization for this project.
 
 ## 1. Router: Mode & On-Demand References
 

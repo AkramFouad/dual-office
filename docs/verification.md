@@ -2,6 +2,8 @@
 
 The [workflow](../.github/workflows/verify.yml) runs on Windows and Ubuntu with Node.js 22 and Python 3.12. Inspect [runs by revision](https://github.com/AkramFouad/dual-office/actions/workflows/verify.yml) before relying on a particular release.
 
+[Router tests](../tests/route.test.mjs) cover Arabic and English cases, path escalation, symlinks and scan limits. [Adapter tests](../tests/adaptive.test.mjs) exercise event payloads, the portable generator and a local HOLD, stale revision and corrected approval. These fixtures establish specific behavior. No classification accuracy estimate is available.
+
 ## Coverage by client
 
 [Platform tests](../tests/platforms.test.mjs) create a temporary project for each profile, compare all six installed skills, exercise optional commands with simulated inputs, and undo the installation. They use no provider accounts. Shell contracts check allow or abstain, deny and malformed input. Client discovery, hook invocation and model performance are separate questions.

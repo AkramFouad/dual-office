@@ -4,7 +4,7 @@
 
 The two offices can use different tools and models. The owner preserves the acceptance plan outside the implementer's control. Pin the revision and record identity, environment and viewport in each criterion. Share the diff and reproducible checks with a fresh reviewer who can verify them independently. Use `templates/gates/handoff.mjs` with a separate plan and observations file for mechanical comparisons. A match is only a claim. Use `templates/gates/verify-evidence.mjs` from a trusted distribution with the owner’s plan and a pinned checkout for source lines, file digests or loopback status checks. Record actual observations. Never fill evidence gaps with invented commands or findings. Keep HOLD for every unmet or unverified requirement.
 
-> Part of **dual-office v3.1.1** by AKRAM-FOUAD
+> Part of **dual-office v4.0.0** by AKRAM-FOUAD
 
 Use **Dual-Office Mode** when project complexity or risk means single-agent self-grading would leave dangerous blind spots. Do NOT over-engineer small tasks — triage first using the table below.
 
